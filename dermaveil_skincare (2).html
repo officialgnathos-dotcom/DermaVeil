@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DermaVeil — Clinical Luxury Skincare</title>
+<meta name="description" content="DermaVeil — Doctor-formulated luxury skincare. Clinical actives, clean ingredients, proven results."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,200;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════════ */
+:root{
+  --ivory:#FDFAF5;--ivory2:#F6F0E5;--ivory3:#EDE5D5;--ivory4:#E2D8C8;
+  --ink:#1A1710;--ink2:#5C5648;--ink3:#A09580;
+  --rose:#C4876A;--rose2:#E9CDBB;--rose3:#F6EDE5;
+  --gold:#C09040;--gold2:#EFE0B8;--gold3:#7A5C1E;
+  --sage:#7A9E8A;--sage2:#C5D9CD;
+  --navy:#182030;--navy2:#1F2D40;
+  --card:rgba(255,255,255,.86);
+  --sh:0 6px 32px rgba(26,23,16,.07);
+  --sh2:0 20px 64px rgba(26,23,16,.13);
+  --sh3:0 32px 88px rgba(26,23,16,.18),0 10px 28px rgba(196,135,106,.14);
+  --r:20px;--r2:12px;--r3:40px;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --ease2:cubic-bezier(.16,1,.3,1);
+  --ff:'Cormorant Garamond',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+}
+[data-theme=dark]{
+  --ivory:#0D0C09;--ivory2:#131109;--ivory3:#1A180F;--ivory4:#211F15;
+  --ink:#F0EADE;--ink2:#9A9080;--ink3:#5C5448;
+  --card:rgba(26,24,15,.92);
+  --sh:0 6px 32px rgba(0,0,0,.38);--sh2:0 20px 64px rgba(0,0,0,.48);
+  --sh3:0 32px 88px rgba(0,0,0,.58),0 10px 28px rgba(196,135,106,.24);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--ivory);color:var(--ink);overflow-x:hidden;line-height:1.6;transition:background .45s,color .45s}
+a{color:inherit;text-decoration:none} button{cursor:pointer;border:none;background:none;font-family:inherit}
+img{max-width:100%;display:block} ul{list-style:none}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--ivory)}::-webkit-scrollbar-thumb{background:var(--rose2);border-radius:3px}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");background-size:200px}
+
+/* ══════════════════════════════════════════
+   LOADING SCREEN
+══════════════════════════════════════════ */
+#loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--ivory);transition:opacity .8s var(--ease),visibility .8s}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+
+/* Background orbs on loader */
+.ld-orb1{position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(233,205,187,.55),transparent 68%);top:-15%;right:-10%;animation:orbspin 8s ease-in-out infinite}
+.ld-orb2{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(239,224,184,.38),transparent 70%);bottom:-12%;left:-8%;animation:orbspin 11s ease-in-out infinite;animation-delay:-4s}
+@keyframes orbspin{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.08) translate(15px,-15px)}}
+
+/* Loader center content */
+.ld-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.8rem}
+
+/* Animated logo mark */
+.ld-logo-wrap{position:relative;width:90px;height:90px}
+.ld-svg{width:90px;height:90px;animation:ldpulse 2.5s ease-in-out infinite}
+@keyframes ldpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* Rotating ring around logo */
+.ld-ring{position:absolute;inset:-12px;border-radius:50%;border:1.5px solid transparent;
+  border-top-color:var(--rose);border-right-color:rgba(196,135,106,.3);
+  animation:ldspin 1.8s linear infinite}
+.ld-ring2{position:absolute;inset:-22px;border-radius:50%;border:1px solid transparent;
+  border-bottom-color:var(--gold);border-left-color:rgba(192,144,64,.25);
+  animation:ldspin 3s linear infinite reverse}
+@keyframes ldspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* Brand name */
+.ld-brand{font-family:var(--ff);font-size:2.2rem;font-weight:700;letter-spacing:.1em;color:var(--ink);
+  animation:ldname 2s var(--ease) forwards;opacity:0;transform:translateY(12px)}
+.ld-brand em{color:var(--rose);font-style:normal}
+@keyframes ldname{to{opacity:1;transform:translateY(0)}}
+.ld-tagline{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink3);
+  animation:ldname 2.2s var(--ease) forwards;opacity:0;margin-top:-.8rem}
+
+/* Progress bar */
+.ld-bar-wrap{width:200px;height:2px;background:var(--ivory3);border-radius:2px;overflow:hidden}
+.ld-bar{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:2px;
+  width:0%;animation:ldbar 2.8s var(--ease) forwards}
+@keyframes ldbar{0%{width:0%}60%{width:72%}85%{width:90%}100%{width:100%}}
+.ld-pct{font-size:.6rem;color:var(--ink3);letter-spacing:.08em;
+  animation:ldpct 2.8s linear forwards}
+
+/* ══════════════════════════════════════════
+   CURSOR
+══════════════════════════════════════════ */
+.cur{position:fixed;width:9px;height:9px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:width .2s,height .2s}
+.cur-r{position:fixed;width:34px;height:34px;border:1px solid var(--rose);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.55}
+.cur.xl{width:16px;height:16px}.cur-r.xl{width:52px;height:52px;opacity:.3}
+
+/* ══════════════════════════════════════════
+   TOAST NOTIFICATIONS
+══════════════════════════════════════════ */
+#toast-wrap{position:fixed;bottom:2rem;right:2rem;z-index:8000;display:flex;flex-direction:column;gap:.6rem;pointer-events:none}
+.toast{background:var(--navy);color:#fff;padding:.75rem 1.3rem;border-radius:var(--r2);font-size:.78rem;font-weight:500;box-shadow:var(--sh3);transform:translateX(120%);transition:transform .4s var(--ease2);pointer-events:all;display:flex;align-items:center;gap:.6rem;max-width:300px}
+.toast.show{transform:translateX(0)}
+.toast.success{border-left:3px solid var(--sage)}
+.toast.error{border-left:3px solid #E07070}
+.toast.info{border-left:3px solid var(--rose)}
+
+/* ══════════════════════════════════════════
+   AUTH MODAL
+══════════════════════════════════════════ */
+.auth-ov{position:fixed;inset:0;background:rgba(26,23,16,.72);backdrop-filter:blur(12px);z-index:5000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:1rem}
+.auth-ov.on{opacity:1;pointer-events:all}
+.auth-box{background:var(--ivory);border-radius:var(--r3);width:100%;max-width:440px;padding:2.5rem 2.2rem;box-shadow:0 60px 120px rgba(0,0,0,.4);transform:scale(.92) translateY(20px);transition:transform .5s var(--ease2);position:relative}
+.auth-ov.on .auth-box{transform:scale(1) translateY(0)}
+.auth-close{position:absolute;top:1rem;right:1rem;width:30px;height:30px;background:var(--ivory2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.78rem;color:var(--ink2);transition:all .3s}
+.auth-close:hover{background:var(--ink);color:var(--ivory)}
+.auth-logo{display:flex;align-items:center;gap:.6rem;margin-bottom:1.8rem}
+.auth-logo svg{width:30px;height:30px}
+.auth-logo span{font-family:var(--ff);font-size:1.25rem;font-weight:700;letter-spacing:.06em}
+.auth-logo span em{color:var(--rose);font-style:normal}
+.auth-tabs{display:flex;gap:0;margin-bottom:1.8rem;border-bottom:1.5px solid var(--ivory3)}
+.auth-tab{flex:1;padding:.7rem;font-size:.8rem;font-weight:600;color:var(--ink3);cursor:pointer;text-align:center;transition:all .3s;border-bottom:2px solid transparent;margin-bottom:-1.5px}
+.auth-tab.on{color:var(--rose);border-bottom-color:var(--rose)}
+.auth-form{display:flex;flex-direction:column;gap:.9rem}
+.auth-field{display:flex;flex-direction:column;gap:.35rem}
+.auth-field label{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.auth-field input{padding:.75rem 1rem;border:1.5px solid var(--ivory3);border-radius:var(--r2);font-size:.85rem;font-family:var(--fb);background:var(--ivory2);color:var(--ink);outline:none;transition:border-color .3s}
+.auth-field input:focus{border-color:var(--rose)}
+.auth-divider{display:flex;align-items:center;gap:.8rem;color:var(--ink3);font-size:.72rem}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--ivory3)}
+
+/* Google button */
+.btn-google{width:100%;padding:.82rem;border:1.5px solid var(--ivory3);border-radius:var(--r2);display:flex;align-items:center;justify-content:center;gap:.75rem;font-size:.82rem;font-weight:600;color:var(--ink2);background:var(--ivory);transition:all .35s;cursor:pointer}
+.btn-google:hover{border-color:var(--rose);background:var(--rose3);transform:translateY(-2px);box-shadow:var(--sh)}
+.btn-google svg{width:18px;height:18px;flex-shrink:0}
+
+.btn-auth-submit{width:100%;padding:.88rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.85rem;font-weight:600;letter-spacing:.04em;transition:all .35s;margin-top:.3rem}
+.btn-auth-submit:hover{background:var(--ink);transform:translateY(-2px);box-shadow:var(--sh2)}
+.auth-footer-txt{text-align:center;font-size:.72rem;color:var(--ink3);margin-top:.5rem}
+.auth-footer-txt a{color:var(--rose);cursor:pointer;font-weight:600}
+.auth-forgot{font-size:.7rem;color:var(--rose);text-align:right;cursor:pointer;margin-top:-.3rem}
+
+/* ══════════════════════════════════════════
+   CHECKOUT MODAL
+══════════════════════════════════════════ */
+.ck-ov{position:fixed;inset:0;background:rgba(26,23,16,.72);backdrop-filter:blur(12px);z-index:5000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:1rem}
+.ck-ov.on{opacity:1;pointer-events:all}
+.ck-box{background:var(--ivory);border-radius:var(--r3);width:100%;max-width:680px;max-height:90vh;overflow-y:auto;padding:2.2rem;box-shadow:0 60px 120px rgba(0,0,0,.4);transform:scale(.92);transition:transform .5s var(--ease2);position:relative}
+.ck-ov.on .ck-box{transform:scale(1)}
+.ck-close{position:absolute;top:1rem;right:1rem;width:30px;height:30px;background:var(--ivory2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.78rem;color:var(--ink2);transition:all .3s}
+.ck-close:hover{background:var(--ink);color:var(--ivory)}
+.ck-title{font-family:var(--ff);font-size:1.7rem;color:var(--ink);margin-bottom:1.5rem}
+.ck-steps{display:flex;gap:.5rem;margin-bottom:2rem}
+.ck-step{display:flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:.35rem .8rem;border-radius:50px;border:1.5px solid var(--ivory3)}
+.ck-step.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.ck-step.done{background:var(--sage2);color:var(--sage);border-color:var(--sage2)}
+.ck-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.ck-field{display:flex;flex-direction:column;gap:.3rem}
+.ck-field.full{grid-column:1/-1}
+.ck-field label{font-size:.65rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.ck-field input,.ck-field select,.ck-field textarea{padding:.72rem .95rem;border:1.5px solid var(--ivory3);border-radius:var(--r2);font-size:.82rem;font-family:var(--fb);background:var(--ivory2);color:var(--ink);outline:none;transition:border-color .3s;width:100%}
+.ck-field input:focus,.ck-field select:focus{border-color:var(--rose)}
+.ck-order-summary{background:var(--ivory2);border-radius:var(--r2);padding:1.2rem;margin-bottom:1.4rem}
+.ck-order-summary h4{font-family:var(--ff);font-size:1.05rem;color:var(--ink);margin-bottom:.8rem}
+.ck-item-row{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;padding:.35rem 0;border-bottom:1px solid var(--ivory3)}
+.ck-item-row:last-child{border-bottom:none}
+.ck-total-row{display:flex;justify-content:space-between;margin-top:.8rem;padding-top:.8rem;border-top:1.5px solid var(--ivory3)}
+.ck-total-row span{font-family:var(--ff);font-size:1.2rem;font-weight:700;color:var(--rose)}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.2rem}
+.pay-opt{padding:.9rem;border:1.5px solid var(--ivory3);border-radius:var(--r2);text-align:center;cursor:pointer;transition:all .3s;font-size:.78rem;font-weight:600;color:var(--ink2)}
+.pay-opt:hover,.pay-opt.sel{border-color:var(--rose);background:var(--rose3);color:var(--rose)}
+.pay-opt .pay-ico{font-size:1.4rem;display:block;margin-bottom:.3rem}
+.btn-place-order{width:100%;padding:1rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.9rem;font-weight:600;letter-spacing:.05em;transition:all .35s;margin-top:.5rem}
+.btn-place-order:hover{background:var(--ink);transform:translateY(-2px)}
+
+/* Order success state */
+.order-success{text-align:center;padding:2rem 1rem}
+.order-success .suc-icon{font-size:3.5rem;display:block;margin-bottom:1rem;animation:pop .5s var(--ease2) forwards}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.order-success h3{font-family:var(--ff);font-size:1.7rem;color:var(--ink);margin-bottom:.6rem}
+.order-success p{font-size:.88rem;color:var(--ink2);margin-bottom:.4rem}
+.order-success .order-id{font-size:.72rem;font-weight:700;color:var(--rose);letter-spacing:.08em}
+
+/* ══════════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════════ */
+.admin-ov{position:fixed;inset:0;background:var(--ivory);z-index:7000;display:none;flex-direction:column;overflow:hidden}
+.admin-ov.on{display:flex}
+.admin-hdr{height:56px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;flex-shrink:0}
+.admin-hdr-logo{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
+.admin-hdr-logo em{color:var(--rose);font-style:normal}
+.admin-body{display:flex;flex:1;overflow:hidden}
+.admin-sidebar{width:220px;background:var(--navy2);padding:1.5rem 0;flex-shrink:0;overflow-y:auto}
+.admin-nav-item{display:flex;align-items:center;gap:.6rem;padding:.75rem 1.5rem;font-size:.78rem;font-weight:500;color:rgba(240,234,222,.6);cursor:pointer;transition:all .3s}
+.admin-nav-item:hover,.admin-nav-item.on{background:rgba(255,255,255,.07);color:#fff}
+.admin-nav-item.on{border-left:2.5px solid var(--rose)}
+.admin-nav-item .nav-ico{font-size:1rem;width:20px;text-align:center}
+.admin-content{flex:1;overflow-y:auto;padding:2rem;background:var(--ivory2)}
+.admin-panel{display:none}
+.admin-panel.on{display:block}
+.adm-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-bottom:2rem}
+.adm-stat{background:var(--card);border-radius:var(--r2);padding:1.4rem;box-shadow:var(--sh)}
+.adm-stat-val{font-family:var(--ff);font-size:2rem;color:var(--rose);line-height:1;margin-bottom:.3rem}
+.adm-stat-lbl{font-size:.68rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.07em}
+.adm-h2{font-family:var(--ff);font-size:1.5rem;color:var(--ink);margin-bottom:1.2rem}
+.adm-table-wrap{background:var(--card);border-radius:var(--r2);box-shadow:var(--sh);overflow:hidden}
+.adm-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.adm-table th{background:var(--ivory3);padding:.75rem 1rem;text-align:left;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.adm-table td{padding:.8rem 1rem;border-bottom:1px solid var(--ivory3);color:var(--ink)}
+.adm-table tr:last-child td{border-bottom:none}
+.adm-table tr:hover td{background:var(--ivory2)}
+.status-badge{padding:.22rem .65rem;border-radius:50px;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sb-pending{background:var(--gold2);color:var(--gold3)}
+.sb-confirmed{background:var(--sage2);color:var(--sage)}
+.sb-delivered{background:#D4EDDA;color:#27622A}
+.sb-cancelled{background:#FAD7D7;color:#B03030}
+.adm-btn{padding:.4rem .9rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.65rem;font-weight:600;transition:all .3s;cursor:pointer}
+.adm-btn:hover{background:var(--ink)}
+.adm-btn-ghost{background:transparent;border:1.5px solid var(--rose);color:var(--rose)}
+.adm-btn-ghost:hover{background:var(--rose);color:#fff}
+.adm-close{color:rgba(240,234,222,.7);font-size:.78rem;font-weight:500;cursor:pointer;padding:.4rem .9rem;background:rgba(255,255,255,.08);border-radius:50px;transition:all .3s}
+.adm-close:hover{background:rgba(255,255,255,.16);color:#fff}
+.adm-actions{display:flex;gap:.5rem}
+.prod-thumb{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--ivory3)}
+/* Admin login */
+.adm-login{max-width:360px;margin:3rem auto;background:var(--card);border-radius:var(--r3);padding:2.2rem;box-shadow:var(--sh3)}
+.adm-login h2{font-family:var(--ff);font-size:1.6rem;margin-bottom:1.5rem;color:var(--ink)}
+.adm-login-field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+.adm-login-field label{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.adm-login-field input{padding:.72rem .95rem;border:1.5px solid var(--ivory3);border-radius:var(--r2);font-size:.85rem;font-family:var(--fb);background:var(--ivory2);color:var(--ink);outline:none;transition:border-color .3s}
+.adm-login-field input:focus{border-color:var(--rose)}
+
+/* ══════════════════════════════════════════
+   AI SKIN CONSULTANT CHAT
+══════════════════════════════════════════ */
+.ai-fab{position:fixed;bottom:2rem;left:2rem;z-index:4000;width:58px;height:58px;background:linear-gradient(135deg,var(--rose),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 8px 28px rgba(196,135,106,.45);cursor:pointer;transition:all .4s var(--ease2);animation:fabpulse 3s ease-in-out infinite}
+.ai-fab:hover{transform:scale(1.1) translateY(-3px);box-shadow:0 14px 40px rgba(196,135,106,.6)}
+@keyframes fabpulse{0%,100%{box-shadow:0 8px 28px rgba(196,135,106,.45)}50%{box-shadow:0 8px 28px rgba(196,135,106,.45),0 0 0 10px rgba(196,135,106,.12)}}
+.ai-fab-label{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.3rem .8rem;border-radius:50px;font-size:.62rem;font-weight:600;white-space:nowrap;letter-spacing:.05em;pointer-events:none;opacity:0;transition:opacity .3s}
+.ai-fab:hover .ai-fab-label{opacity:1}
+
+.ai-chat{position:fixed;bottom:6.5rem;left:2rem;width:360px;background:var(--ivory);border-radius:var(--r3);box-shadow:0 32px 80px rgba(26,23,16,.22);z-index:4001;display:flex;flex-direction:column;height:480px;overflow:hidden;transform:scale(.9) translateY(20px);opacity:0;pointer-events:none;transition:all .4s var(--ease2)}
+.ai-chat.on{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.ai-chat-hdr{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:1.1rem 1.3rem;display:flex;align-items:center;gap:.8rem;flex-shrink:0}
+.ai-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.ai-hdr-info h4{font-family:var(--ff);font-size:.95rem;color:#fff;line-height:1.2}
+.ai-hdr-info span{font-size:.6rem;color:rgba(240,234,222,.6);display:flex;align-items:center;gap:.3rem}
+.ai-online{width:6px;height:6px;background:var(--sage);border-radius:50%;display:inline-block;animation:blink2 2s infinite}
+@keyframes blink2{0%,100%{opacity:1}50%{opacity:.3}}
+.ai-chat-close{margin-left:auto;width:26px;height:26px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.7rem;color:rgba(240,234,222,.8);transition:all .3s}
+.ai-chat-close:hover{background:rgba(255,255,255,.2)}
+.ai-msgs{flex:1;overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:.75rem}
+.ai-msgs::-webkit-scrollbar{width:2px}
+.msg{max-width:82%;font-size:.8rem;line-height:1.55}
+.msg-ai{align-self:flex-start}
+.msg-user{align-self:flex-end}
+.msg-bubble{padding:.65rem .9rem;border-radius:16px;line-height:1.55}
+.msg-ai .msg-bubble{background:var(--ivory2);color:var(--ink);border-radius:4px 16px 16px 16px}
+.msg-user .msg-bubble{background:var(--rose);color:#fff;border-radius:16px 4px 16px 16px}
+.msg-time{font-size:.58rem;color:var(--ink3);margin-top:.2rem;padding:0 .3rem}
+.msg-user .msg-time{text-align:right}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:.65rem .9rem;background:var(--ivory2);border-radius:4px 16px 16px 16px;width:fit-content}
+.typing-dot{width:7px;height:7px;background:var(--ink3);border-radius:50%;animation:typedot 1.2s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes typedot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+.ai-input-row{padding:.9rem;border-top:1px solid var(--ivory3);display:flex;gap:.55rem;flex-shrink:0}
+.ai-input{flex:1;padding:.65rem .9rem;border:1.5px solid var(--ivory3);border-radius:50px;font-size:.78rem;font-family:var(--fb);background:var(--ivory2);color:var(--ink);outline:none;transition:border-color .3s}
+.ai-input:focus{border-color:var(--rose)}
+.ai-send{width:35px;height:35px;background:var(--rose);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .3s;flex-shrink:0}
+.ai-send:hover{background:var(--ink);transform:scale(1.08)}
+.ai-quick-btns{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 1.1rem .8rem;flex-shrink:0}
+.ai-qbtn{padding:.28rem .7rem;background:var(--ivory2);border:1px solid var(--ivory3);border-radius:50px;font-size:.62rem;font-weight:600;color:var(--ink2);cursor:pointer;transition:all .3s}
+.ai-qbtn:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+
+/* ══════════════════════════════════════════
+   CONSULTATION BOOKING MODAL
+══════════════════════════════════════════ */
+.book-ov{position:fixed;inset:0;background:rgba(26,23,16,.72);backdrop-filter:blur(12px);z-index:5000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:1rem}
+.book-ov.on{opacity:1;pointer-events:all}
+.book-box{background:var(--ivory);border-radius:var(--r3);width:100%;max-width:500px;padding:2.2rem;box-shadow:0 60px 120px rgba(0,0,0,.4);transform:scale(.92);transition:transform .5s var(--ease2);position:relative;max-height:90vh;overflow-y:auto}
+.book-ov.on .book-box{transform:scale(1)}
+.book-close{position:absolute;top:1rem;right:1rem;width:30px;height:30px;background:var(--ivory2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.78rem;color:var(--ink2);transition:all .3s}
+.book-close:hover{background:var(--ink);color:var(--ivory)}
+.book-title{font-family:var(--ff);font-size:1.7rem;color:var(--ink);margin-bottom:.4rem}
+.book-sub{font-size:.8rem;color:var(--ink2);margin-bottom:1.6rem;font-weight:300}
+.book-form{display:flex;flex-direction:column;gap:.9rem}
+.book-field{display:flex;flex-direction:column;gap:.3rem}
+.book-field label{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.book-field input,.book-field select,.book-field textarea{padding:.72rem .95rem;border:1.5px solid var(--ivory3);border-radius:var(--r2);font-size:.82rem;font-family:var(--fb);background:var(--ivory2);color:var(--ink);outline:none;transition:border-color .3s;width:100%}
+.book-field input:focus,.book-field select:focus,.book-field textarea:focus{border-color:var(--rose)}
+.time-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.3rem}
+.slot{padding:.5rem;border:1.5px solid var(--ivory3);border-radius:var(--r2);text-align:center;font-size:.72rem;font-weight:600;color:var(--ink2);cursor:pointer;transition:all .3s}
+.slot:hover,.slot.sel{border-color:var(--rose);background:var(--rose3);color:var(--rose)}
+.slot.booked{background:var(--ivory3);color:var(--ink3);cursor:not-allowed;opacity:.6}
+.btn-book-submit{width:100%;padding:.9rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.85rem;font-weight:600;letter-spacing:.04em;transition:all .35s;margin-top:.3rem}
+.btn-book-submit:hover{background:var(--ink);transform:translateY(-2px)}
+
+/* ══════════════════════════════════════════
+   USER PROFILE DROPDOWN
+══════════════════════════════════════════ */
+.user-btn{display:flex;align-items:center;gap:.5rem;padding:.38rem .75rem;background:var(--ivory2);border-radius:50px;cursor:pointer;transition:all .3s;border:1.5px solid var(--ivory3);font-size:.74rem;font-weight:500;color:var(--ink2)}
+.user-btn:hover{border-color:var(--rose);background:var(--rose3);color:var(--rose)}
+.user-btn .uav{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.68rem;color:#fff;font-weight:700}
+.user-drop{position:absolute;top:calc(100% + .6rem);right:0;width:230px;background:var(--card);border-radius:var(--r2);box-shadow:var(--sh3);border:1px solid var(--ivory3);overflow:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:all .35s;z-index:2000}
+.user-drop.on{opacity:1;transform:translateY(0);pointer-events:all}
+.ud-header{padding:1rem;background:var(--ivory2);border-bottom:1px solid var(--ivory3)}
+.ud-name{font-family:var(--ff);font-size:1rem;color:var(--ink);margin-bottom:.1rem}
+.ud-email{font-size:.67rem;color:var(--ink3)}
+.ud-item{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;font-size:.76rem;color:var(--ink2);cursor:pointer;transition:background .2s}
+.ud-item:hover{background:var(--ivory2);color:var(--rose)}
+.ud-item .ud-ico{width:18px;text-align:center}
+.ud-sep{height:1px;background:var(--ivory3);margin:.2rem 0}
+.ud-item.danger{color:#B03030}
+.ud-item.danger:hover{background:#FAD7D7}
+.hdr-user-wrap{position:relative}
+
+/* ══════════════════════════════════════════
+   ORDER HISTORY PAGE
+══════════════════════════════════════════ */
+.orders-ov{position:fixed;inset:0;background:var(--ivory);z-index:6000;overflow-y:auto;display:none}
+.orders-ov.on{display:block}
+.orders-inner{max-width:800px;margin:0 auto;padding:6rem 2rem 4rem}
+.orders-hdr{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.orders-back{width:38px;height:38px;background:var(--ivory2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:.9rem;border:1px solid var(--ivory3)}
+.orders-back:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.order-card{background:var(--card);border-radius:var(--r2);padding:1.3rem;box-shadow:var(--sh);margin-bottom:1rem;border:1px solid var(--ivory3)}
+.order-card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;flex-wrap:wrap;gap:.5rem}
+.order-id-lbl{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.order-date{font-size:.7rem;color:var(--ink3)}
+.order-items-list{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.8rem}
+.oitem{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink2);padding:.3rem 0;border-bottom:1px solid var(--ivory3)}
+.oitem:last-child{border-bottom:none}
+.order-total-row{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;color:var(--ink);border-top:1.5px solid var(--ivory3);padding-top:.7rem;margin-top:.3rem}
+.order-total-row span:last-child{font-family:var(--ff);color:var(--rose)}
+
+/* ══════════════════════════════════════════
+   HEADER (main site)
+══════════════════════════════════════════ */
+header{position:fixed;inset:0 0 auto;z-index:1000;height:66px;padding:0 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+header.s{background:rgba(253,250,245,.94);backdrop-filter:blur(22px);box-shadow:0 1px 0 rgba(26,23,16,.06)}
+[data-theme=dark] header.s{background:rgba(13,12,9,.94)}
+.logo{display:flex;align-items:center;gap:.65rem}
+.logo-mk{width:34px;height:34px;flex-shrink:0}
+.logo-tx{display:flex;flex-direction:column;line-height:1}
+.logo-n{font-family:var(--ff);font-size:1.38rem;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+.logo-n em{color:var(--rose);font-style:normal}
+.logo-s{font-size:.46rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink3);margin-top:2px}
+nav{display:flex;gap:2rem}
+nav a{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);position:relative;transition:color .3s}
+nav a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--rose);transition:width .35s}
+nav a:hover{color:var(--ink)} nav a:hover::after{width:100%}
+.hdr-r{display:flex;align-items:center;gap:.7rem}
+.tog{width:38px;height:20px;background:var(--ivory3);border-radius:10px;position:relative;cursor:pointer;border:1.5px solid var(--ivory4);transition:background .4s}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;background:var(--rose);border-radius:50%;transition:transform .4s}
+[data-theme=dark] .tog::after{transform:translateX(18px)}
+.hdr-cart{position:relative;width:33px;height:33px;background:var(--ivory2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:.85rem;border:1px solid var(--ivory3)}
+.hdr-cart:hover{background:var(--rose2)}
+.hdr-cc{position:absolute;top:-4px;right:-4px;width:15px;height:15px;background:var(--rose);color:#fff;border-radius:50%;font-size:.55rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--ivory);transition:transform .3s}
+.hdr-call{display:flex;align-items:center;gap:.38rem;padding:.42rem .95rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.7rem;font-weight:600;letter-spacing:.05em;transition:all .35s;box-shadow:0 4px 15px rgba(196,135,106,.35)}
+.hdr-call:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,135,106,.5)}
+.hdr-call svg{width:11px;height:11px}
+.mob-ic{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px}
+.mob-ic span{width:20px;height:1.5px;background:var(--ink);display:block;transition:all .3s}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:82px 5% 56px;gap:4rem;position:relative;overflow:hidden;background:var(--ivory)}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hb1{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(233,205,187,.5),transparent 68%);top:-15%;right:-10%;animation:hbf 12s ease-in-out infinite}
+.hb2{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(239,224,184,.35),transparent 70%);bottom:-10%;left:-5%;animation:hbf 9s ease-in-out infinite;animation-delay:-4s}
+.hb3{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(197,217,205,.28),transparent 70%);top:45%;left:25%;animation:hbf 14s ease-in-out infinite;animation-delay:-8s}
+@keyframes hbf{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-25px) scale(1.05)}}
+.hero-txt{position:relative;z-index:2}
+.h-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.32rem .9rem;background:var(--gold2);color:var(--gold3);border-radius:50px;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem;border:1px solid rgba(192,144,64,.22);animation:chipg 3s ease-in-out infinite}
+@keyframes chipg{0%,100%{box-shadow:0 0 0 0 rgba(192,144,64,.28)}50%{box-shadow:0 0 0 7px rgba(192,144,64,0)}}
+.chip-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:blink3 2s ease-in-out infinite}
+@keyframes blink3{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-family:var(--ff);font-size:clamp(3rem,5.2vw,5.5rem);line-height:1.04;letter-spacing:-.01em;margin-bottom:1.2rem;color:var(--ink)}
+.hero h1 .ita{display:block;font-style:italic;font-weight:300;color:var(--rose)}
+.hero h1 .sub{display:block;font-family:var(--fb);font-size:.36em;font-style:normal;font-weight:400;color:var(--ink3);letter-spacing:.18em;text-transform:uppercase;margin-top:.65rem}
+.hero p{font-size:.96rem;color:var(--ink2);line-height:1.78;max-width:415px;margin-bottom:2rem;font-weight:300}
+.h-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem}
+.btn-pri{padding:.86rem 2rem;background:var(--ink);color:var(--ivory);border-radius:50px;font-size:.8rem;font-weight:500;letter-spacing:.05em;transition:all .4s;position:relative;overflow:hidden}
+.btn-pri::before{content:'';position:absolute;inset:0;background:var(--rose);transform:translateX(-101%);transition:transform .4s;z-index:0}
+.btn-pri span{position:relative;z-index:1}
+.btn-pri:hover::before{transform:translateX(0)} .btn-pri:hover{color:#fff;transform:translateY(-3px);box-shadow:var(--sh2)}
+.btn-sec{padding:.86rem 2rem;border:1.5px solid var(--ivory4);color:var(--ink2);border-radius:50px;font-size:.8rem;font-weight:500;letter-spacing:.05em;transition:all .4s;cursor:pointer}
+.btn-sec:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-2px)}
+.h-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.hpill{padding:.24rem .72rem;background:var(--ivory2);border:1px solid var(--ivory3);border-radius:50px;font-size:.6rem;font-weight:600;color:var(--ink2);letter-spacing:.04em}
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
+.brand-stage{position:relative;width:100%;max-width:500px;aspect-ratio:1;margin:0 auto}
+.bs-glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(233,205,187,.7),transparent 64%);animation:glowp 3.8s ease-in-out infinite}
+@keyframes glowp{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+.bs-ring1{position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(196,135,106,.15);animation:spin 24s linear infinite}
+.bs-ring2{position:absolute;inset:52px;border-radius:50%;border:1px dashed rgba(192,144,64,.1);animation:spin 36s linear infinite reverse}
+.bs-ring3{position:absolute;inset:90px;border-radius:50%;border:1px solid rgba(122,158,138,.12);animation:spin 18s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.bs-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem}
+.bs-logo-svg{animation:logopulse 4.5s ease-in-out infinite}
+@keyframes logopulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.035) rotate(.6deg)}}
+.bs-brand{font-family:var(--ff);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;letter-spacing:.1em;color:var(--ink);line-height:1;text-align:center}
+.bs-brand em{color:var(--rose);font-style:normal}
+.bs-divider{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.bs-tagline{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink3)}
+.fcard{position:absolute;background:var(--card);backdrop-filter:blur(14px);border-radius:var(--r2);padding:.8rem .95rem;box-shadow:var(--sh3);border:1px solid rgba(255,255,255,.55);transition:transform .4s;cursor:default}
+[data-theme=dark] .fcard{border-color:rgba(255,255,255,.07)}
+.fcard:hover{transform:scale(1.07) translateY(-4px) !important}
+.fc-ico{font-size:.95rem;margin-bottom:.2rem}
+.fc-lbl{font-size:.55rem;color:var(--ink3);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.fc-val{font-family:var(--ff);font-size:.95rem;color:var(--ink);line-height:1.25}
+.fc-sub{font-size:.55rem;color:var(--rose);font-weight:600}
+.fc1{top:4%;left:50%;animation:fa 5.2s ease-in-out infinite}
+.fc2{bottom:10%;right:2%;animation:fb 6.1s ease-in-out infinite}
+.fc3{left:0%;bottom:28%;animation:fc 7.3s ease-in-out infinite}
+.fc4{right:2%;top:28%;animation:fd 5.8s ease-in-out infinite}
+@keyframes fa{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+@keyframes fb{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes fc{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes fd{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ══════════════════════════════════════════
+   MARQUEE
+══════════════════════════════════════════ */
+.mq-bar{background:var(--navy);padding:.9rem 0;overflow:hidden}
+.mq-track{display:flex;width:max-content;animation:mqa 26s linear infinite}
+.mq-track:hover{animation-play-state:paused}
+@keyframes mqa{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{display:flex;align-items:center;gap:.48rem;padding:0 1.9rem;color:rgba(240,234,222,.65);font-size:.67rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.mq-dot{width:3px;height:3px;background:var(--rose);border-radius:50%;margin:0 .4rem;opacity:.45}
+
+/* ══════════════════════════════════════════
+   SECTIONS
+══════════════════════════════════════════ */
+section{padding:5.5rem 5%}
+.si{max-width:1180px;margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);margin-bottom:.7rem}
+.tag::before{content:'';width:.8rem;height:1px;background:var(--rose)}
+.h2{font-family:var(--ff);font-size:clamp(1.85rem,3.2vw,2.75rem);line-height:1.12;color:var(--ink);margin-bottom:.8rem}
+.h2 em{font-style:italic;color:var(--rose)}
+.sub{font-size:.88rem;color:var(--ink2);max-width:480px;line-height:1.78;font-weight:300}
+.fu{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.fu.v{opacity:1;transform:translateY(0)}
+.fu:nth-child(2){transition-delay:.08s} .fu:nth-child(3){transition-delay:.16s} .fu:nth-child(4){transition-delay:.24s}
+
+/* Stats */
+.stats-strip{background:var(--ivory2);border-top:1px solid var(--ivory3);border-bottom:1px solid var(--ivory3)}
+.stats-strip .si{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:0;padding:0}
+.stat-item{text-align:center;padding:2rem 1.5rem;flex:1;min-width:120px;position:relative}
+.stat-item+.stat-item::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:var(--ivory3)}
+.stat-num{font-family:var(--ff);font-size:2.6rem;font-weight:700;color:var(--rose);line-height:1;margin-bottom:.3rem}
+.stat-lbl{font-size:.72rem;color:var(--ink2);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+
+/* Products */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.6rem}
+.pcard{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:all .55s var(--ease2);cursor:pointer;position:relative;transform-style:preserve-3d;border:1px solid rgba(255,255,255,.45)}
+[data-theme=dark] .pcard{border-color:rgba(255,255,255,.05)}
+.pcard:hover{transform:perspective(900px) rotateX(-4deg) rotateY(2deg) translateY(-14px) scale(1.015);box-shadow:var(--sh3)}
+.p-img{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--ivory2)}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pcard:hover .p-img img{transform:scale(1.07)}
+.pbadge{position:absolute;top:.8rem;left:.8rem;padding:.24rem .68rem;border-radius:50px;font-size:.58rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;z-index:1}
+.pb{background:var(--rose);color:#fff} .pn{background:var(--sage);color:#fff} .pd{background:var(--navy);color:#fff}
+.p-qv{position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%) translateY(8px);opacity:0;background:rgba(26,23,16,.88);color:#fff;padding:.4rem .95rem;border-radius:50px;font-size:.64rem;font-weight:600;transition:all .35s;white-space:nowrap;backdrop-filter:blur(8px);z-index:2}
+.pcard:hover .p-qv{opacity:1;transform:translateX(-50%) translateY(0)}
+.p-info{padding:1.05rem}
+.p-cat{font-size:.58rem;color:var(--rose);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.p-name{font-family:var(--ff);font-size:1.05rem;color:var(--ink);margin-bottom:.2rem;line-height:1.3}
+.p-desc{font-size:.68rem;color:var(--ink2);line-height:1.5;margin-bottom:.6rem;font-weight:300}
+.p-stars{color:var(--gold);font-size:.6rem;letter-spacing:1px}
+.p-rev{font-size:.58rem;color:var(--ink3);margin-left:.28rem}
+.p-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.6rem}
+.p-price{font-family:var(--ff);font-size:1.1rem;color:var(--ink)}
+.p-old{font-size:.68rem;color:var(--ink3);text-decoration:line-through;margin-right:.28rem}
+.btn-add{width:30px;height:30px;background:var(--ink);color:var(--ivory);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.88rem;transition:all .35s;flex-shrink:0}
+.btn-add:hover{background:var(--rose);transform:rotate(90deg)}
+.dr-st{display:flex;align-items:center;margin-top:.5rem;padding:.3rem .7rem;background:var(--gold2);border-radius:7px}
+.dr-st span{font-size:.58rem;color:var(--gold3);font-weight:700}
+
+/* BA slider */
+.ba-sect{background:var(--ivory2)}
+.ba-wrap{max-width:760px;margin:2.6rem auto 0;position:relative;border-radius:var(--r3);overflow:hidden;box-shadow:var(--sh3);aspect-ratio:16/9;cursor:col-resize;user-select:none}
+.ba-bg{position:absolute;inset:0;width:100%;height:100%}
+.ba-after-bg{background:linear-gradient(135deg,#F9EEE0 0%,#F0D5BC 30%,#E8C5A8 60%,#D4A882 100%)}
+.ba-before-pane{position:absolute;inset:0;width:50%;overflow:hidden;border-right:2.5px solid rgba(255,255,255,.9);z-index:2}
+.ba-before-bg{width:100%;height:100%;background:linear-gradient(135deg,#E8E0D8 0%,#D8CCBF 35%,#C8BDB0 65%,#B8ADA2 100%);position:absolute;inset:0}
+.ba-lbl{position:absolute;bottom:1rem;font-size:.6rem;font-weight:700;letter-spacing:.1em;padding:.26rem .7rem;border-radius:50px;z-index:5}
+.ba-lbl-before{left:1rem;background:rgba(0,0,0,.48);color:#fff}
+.ba-lbl-after{right:1rem;background:var(--rose);color:#fff}
+.ba-handle{position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:100%;display:flex;align-items:center;justify-content:center;z-index:6;cursor:col-resize}
+.ba-hline{position:absolute;left:50%;transform:translateX(-50%);width:2.5px;height:100%;background:rgba(255,255,255,.88)}
+.ba-hbtn{width:36px;height:36px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;color:var(--rose);box-shadow:0 4px 16px rgba(0,0,0,.2);position:relative;z-index:7}
+
+/* Doctor */
+.doc-sect{background:var(--ivory2)}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1180px;margin:0 auto}
+.doc-vis{position:relative}
+.doc-frame{border-radius:var(--r3) var(--r3) var(--r3) 0;overflow:hidden;aspect-ratio:3/4;box-shadow:var(--sh3)}
+.doc-frame img{width:100%;height:100%;object-fit:cover}
+.doc-tb{position:absolute;top:-1.3rem;left:-1.3rem;background:var(--navy);color:#fff;border-radius:var(--r2);padding:.8rem 1.1rem;box-shadow:var(--sh3);animation:fy 5s ease-in-out infinite;max-width:168px}
+.doc-tb span{font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:.2rem}
+.doc-tb strong{font-family:var(--ff);font-size:.85rem;line-height:1.3}
+.cert-card{position:absolute;bottom:-1.8rem;right:-1.8rem;width:182px;background:var(--card);backdrop-filter:blur(18px);border-radius:var(--r2);padding:1rem;box-shadow:var(--sh3);border:1px solid rgba(192,144,64,.26);transform:perspective(600px) rotateY(-9deg) rotateX(5deg);animation:certf 6s ease-in-out infinite;transition:transform .5s var(--ease2)}
+.cert-card:hover{transform:perspective(600px) rotateY(0) rotateX(0) scale(1.04)}
+@keyframes certf{0%,100%{transform:perspective(600px) rotateY(-9deg) rotateX(5deg) translateY(0)}50%{transform:perspective(600px) rotateY(-9deg) rotateX(5deg) translateY(-9px)}}
+@keyframes fy{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cc-ico{width:30px;height:30px;background:var(--gold2);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:.6rem;font-size:.8rem}
+.cert-card h4{font-family:var(--ff);font-size:.82rem;color:var(--ink);margin-bottom:.2rem}
+.cert-card p{font-size:.6rem;color:var(--ink2);line-height:1.4}
+.cc-line{width:100%;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:.45rem 0}
+.cc-stars{color:var(--gold);font-size:.6rem;letter-spacing:2px}
+.doc-name{font-family:var(--ff);font-size:2.2rem;color:var(--ink);line-height:1.1;margin-bottom:.2rem}
+.doc-title{color:var(--rose);font-size:.76rem;font-weight:600;letter-spacing:.04em;margin-bottom:1.4rem}
+.doc-bio{font-size:.88rem;color:var(--ink2);line-height:1.85;margin-bottom:1.6rem;font-weight:300}
+.quals{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.6rem}
+.qual{display:flex;align-items:flex-start;gap:.65rem;padding:.75rem 1rem;background:var(--card);border-radius:var(--r2);box-shadow:var(--sh);border-left:2.5px solid var(--rose);transition:transform .3s}
+.qual:hover{transform:translateX(5px)}
+.qi{width:26px;height:26px;background:var(--rose2);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.72rem}
+.qt strong{display:block;font-size:.74rem;color:var(--ink);margin-bottom:.07rem}
+.qt span{font-size:.65rem;color:var(--ink2)}
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.7rem}
+.cg{background:var(--card);border-radius:var(--r2);padding:.9rem;text-align:center;box-shadow:var(--sh);border:1px solid var(--ivory3);transition:all .5s var(--ease2);cursor:default;overflow:hidden;position:relative}
+.cg::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,144,64,.08),transparent);opacity:0;transition:opacity .3s}
+.cg:hover::before{opacity:1}
+.cg:hover{transform:perspective(500px) rotateX(-6deg) rotateY(6deg) translateY(-7px);box-shadow:var(--sh3)}
+.cg-i{width:36px;height:36px;margin:0 auto .55rem;background:var(--gold2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.cg h5{font-size:.64rem;font-weight:700;color:var(--ink);margin-bottom:.1rem}
+.cg p{font-size:.58rem;color:var(--ink2)}
+.doc-cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn-consult{display:flex;align-items:center;gap:.5rem;padding:.88rem 1.65rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.78rem;font-weight:600;letter-spacing:.04em;transition:all .4s;box-shadow:0 8px 24px rgba(196,135,106,.38);cursor:pointer}
+.btn-consult:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(196,135,106,.5)}
+.btn-consult svg{width:14px;height:14px;animation:prng 3s infinite}
+@keyframes prng{0%,90%,100%{transform:rotate(0)}92%{transform:rotate(-16deg)}94%{transform:rotate(16deg)}}
+.btn-wa{display:flex;align-items:center;gap:.45rem;padding:.88rem 1.45rem;border:1.5px solid #25D366;color:#25D366;border-radius:50px;font-size:.76rem;font-weight:600;transition:all .35s}
+.btn-wa:hover{background:#25D366;color:#fff;transform:translateY(-3px)}
+
+/* Routine */
+.r-tabs{display:flex;gap:.4rem;padding:.35rem;background:var(--ivory2);border-radius:50px;width:fit-content;margin-bottom:2.2rem}
+.r-tab{padding:.46rem 1.25rem;border-radius:50px;font-size:.74rem;font-weight:600;letter-spacing:.05em;cursor:pointer;transition:all .35s;color:var(--ink2)}
+.r-tab.on{background:var(--rose);color:#fff;box-shadow:0 4px 12px rgba(196,135,106,.28)}
+.r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.rcard{background:var(--card);border-radius:var(--r);padding:1.65rem;position:relative;transform-style:preserve-3d;transition:all .5s var(--ease2);cursor:pointer;border:1px solid var(--ivory3);overflow:hidden}
+.rcard::after{content:attr(data-n);position:absolute;bottom:-.7rem;right:.9rem;font-family:var(--ff);font-size:4.8rem;color:var(--rose2);opacity:.3;line-height:1;pointer-events:none}
+.rcard:hover{transform:perspective(700px) rotateX(-5deg) rotateY(3deg) translateY(-12px);box-shadow:var(--sh3)}
+.r-time{font-size:.6rem;color:var(--rose);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.42rem;display:flex;align-items:center;gap:.35rem}
+.r-time::before{content:'';width:5px;height:5px;background:var(--rose);border-radius:50%}
+.r-ico{width:48px;height:48px;background:linear-gradient(135deg,var(--rose2),var(--gold2));border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:.95rem;box-shadow:0 6px 14px rgba(196,135,106,.18);transition:transform .4s}
+.rcard:hover .r-ico{transform:translateZ(20px) scale(1.08)}
+.rcard h3{font-family:var(--ff);font-size:1.12rem;color:var(--ink);margin-bottom:.35rem}
+.rcard p{font-size:.74rem;color:var(--ink2);line-height:1.6;margin-bottom:.85rem;font-weight:300}
+.rptags{display:flex;flex-wrap:wrap;gap:.32rem}
+.rptag{display:inline-flex;padding:.28rem .72rem;background:var(--ivory2);border-radius:50px;font-size:.62rem;font-weight:600;color:var(--ink);transition:all .3s;border:1px solid var(--ivory3);cursor:pointer}
+.rptag:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.rtip{margin-top:.85rem;padding:.55rem .82rem;background:var(--gold2);border-radius:8px;font-size:.63rem;color:var(--ink2);line-height:1.5;border:1px solid rgba(192,144,64,.18)}
+.rtip strong{color:var(--ink)}
+
+/* Quiz */
+.quiz-sect{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;position:relative;overflow:hidden}
+.quiz-sect::before{content:'';position:absolute;top:-40%;right:-15%;width:560px;height:560px;border:1px solid rgba(255,255,255,.04);border-radius:50%}
+.quiz-in{max-width:660px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.quiz-in .tag{color:var(--gold);justify-content:center} .quiz-in .tag::before{background:var(--gold)}
+.quiz-in .h2{color:#fff} .quiz-in .sub{color:rgba(240,234,222,.56);max-width:100%;margin:0 auto 2.2rem}
+.qdots{display:flex;gap:.9rem;justify-content:center;margin-bottom:2rem}
+.qdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16);transition:all .4s}
+.qdot.on{background:var(--gold);transform:scale(1.4)}
+.qq{font-family:var(--ff);font-size:1.4rem;color:#fff;margin-bottom:1.65rem;min-height:2.2rem}
+.qopts{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.8rem}
+.qopt{padding:.6rem 1.3rem;border:1.5px solid rgba(255,255,255,.16);border-radius:50px;font-size:.78rem;font-weight:500;color:rgba(240,234,222,.76);cursor:pointer;transition:all .35s;background:rgba(255,255,255,.04)}
+.qopt:hover,.qopt.sel{background:var(--rose);border-color:var(--rose);color:#fff}
+.qres{display:none;padding:1.8rem;background:rgba(255,255,255,.06);border-radius:var(--r);border:1px solid rgba(255,255,255,.09)}
+.qres h3{font-family:var(--ff);font-size:1.3rem;color:var(--gold);margin-bottom:.65rem}
+.qres p{font-size:.83rem;color:rgba(240,234,222,.7);line-height:1.7;margin-bottom:1rem}
+.qnxt{padding:.7rem 1.85rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.78rem;font-weight:600;letter-spacing:.04em;transition:all .35s;margin-top:.4rem;cursor:pointer}
+.qnxt:hover{background:var(--gold);transform:translateY(-2px)}
+
+/* Benefits, Ingredients, Testimonials */
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15rem;margin-top:2.2rem}
+.bcard{padding:1.8rem 1.35rem;border-radius:var(--r);background:var(--ivory);border:1px solid var(--ivory3);transition:all .5s var(--ease2);position:relative;overflow:hidden;cursor:default}
+.bcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--rose2),var(--gold2));opacity:0;transition:opacity .4s;z-index:0}
+.bcard:hover::before{opacity:1} .bcard:hover{transform:translateY(-9px);box-shadow:var(--sh3)}
+.bin{position:relative;z-index:1}
+.bico{font-size:1.75rem;margin-bottom:.8rem;display:block;transition:transform .4s}
+.bcard:hover .bico{transform:scale(1.2) rotate(-5deg)}
+.bcard h3{font-family:var(--ff);font-size:1rem;color:var(--ink);margin-bottom:.35rem}
+.bcard p{font-size:.72rem;color:var(--ink2);line-height:1.6;font-weight:300}
+.ing-sect{background:var(--navy);position:relative;overflow:hidden}
+.ing-sect .h2{color:#fff} .ing-sect .sub{color:rgba(240,234,222,.52)} .ing-sect .tag{color:var(--rose)} .ing-sect .tag::before{background:var(--rose)}
+.ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;margin-top:2.5rem}
+.icard{border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:1.7rem 1.35rem;transition:all .5s var(--ease2);background:rgba(255,255,255,.03);position:relative;overflow:hidden}
+.icard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--gold));transform:scaleX(0);transition:transform .4s}
+.icard:hover{background:rgba(255,255,255,.07);transform:translateY(-7px)}
+.icard:hover::after{transform:scaleX(1)}
+.icard em{font-size:2.1rem;margin-bottom:.8rem;display:block;font-style:normal}
+.icard h3{font-family:var(--ff);font-size:1.05rem;color:#fff;margin-bottom:.35rem}
+.icard p{font-size:.72rem;color:rgba(240,234,222,.5);line-height:1.65;font-weight:300}
+.itag{display:inline-block;padding:.17rem .58rem;border-radius:50px;background:rgba(196,135,106,.2);color:var(--rose);font-size:.56rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-top:.7rem;border:1px solid rgba(196,135,106,.28)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;margin-top:2.5rem}
+.tcard{background:var(--card);border-radius:var(--r);padding:1.65rem;box-shadow:var(--sh);border:1px solid var(--ivory3);transition:all .5s var(--ease2)}
+.tcard:hover{transform:translateY(-7px) perspective(600px) rotateX(-2deg);box-shadow:var(--sh3)}
+.t-stars{color:var(--gold);font-size:.7rem;letter-spacing:2px;margin-bottom:.8rem}
+.t-txt{font-family:var(--ff);font-size:.9rem;font-style:italic;font-weight:300;color:var(--ink);line-height:1.8;margin-bottom:1rem}
+.t-auth{display:flex;align-items:center;gap:.65rem}
+.t-av{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--rose2)}
+.t-name{font-size:.76rem;font-weight:600;color:var(--ink)}
+.t-inf{font-size:.63rem;color:var(--rose)}
+.t-ok{display:flex;align-items:center;gap:.2rem;font-size:.58rem;color:var(--sage);font-weight:600;margin-top:.1rem}
+
+/* Newsletter */
+.nl-sect{background:var(--ivory2);text-align:center;padding:5rem 5%}
+.nl-in{max-width:490px;margin:0 auto}
+.nl-in p{margin:.65rem 0 1.65rem;color:var(--ink2);font-size:.88rem;font-weight:300}
+.nl-form{display:flex;gap:.6rem;max-width:390px;margin:0 auto}
+.nl-form input{flex:1;padding:.76rem 1.1rem;border:1.5px solid var(--ivory3);border-radius:50px;font-size:.78rem;font-family:var(--fb);background:var(--ivory);color:var(--ink);outline:none;transition:border-color .3s}
+.nl-form input:focus{border-color:var(--rose)}
+.nl-form button{padding:.76rem 1.45rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.76rem;font-weight:600;transition:all .35s;flex-shrink:0;cursor:pointer}
+.nl-form button:hover{background:var(--ink);transform:scale(1.03)}
+
+/* Footer */
+footer{background:var(--navy);color:rgba(240,234,222,.6);padding:3.8rem 5% 2rem}
+.ft-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.6rem;padding-bottom:2.6rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.ft-lo{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem}
+.ft-li{width:28px;height:28px}
+.ft-lt{font-family:var(--ff);font-size:1.35rem;font-weight:700;color:#fff;letter-spacing:.05em}
+.ft-lt em{color:var(--rose);font-style:normal}
+.ft-bio{font-size:.74rem;line-height:1.8;max-width:225px;font-weight:300}
+.ft-soc{display:flex;gap:.6rem;margin-top:1.2rem}
+.soc{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:all .3s;cursor:pointer}
+.soc:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.ft-col h4{color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.95rem}
+.ft-col a{display:block;font-size:.74rem;margin-bottom:.48rem;transition:color .3s;font-weight:300;cursor:pointer}
+.ft-col a:hover{color:var(--rose)}
+.ft-btm{padding-top:1.6rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.65rem}
+.ft-btm p{font-size:.68rem}
+.ft-pills{display:flex;gap:.6rem;flex-wrap:wrap}
+.ftpill{padding:.2rem .65rem;border:1px solid rgba(255,255,255,.09);border-radius:50px;font-size:.56rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+
+/* Modal (products) */
+.mod-ov{position:fixed;inset:0;background:rgba(26,23,16,.72);backdrop-filter:blur(10px);z-index:3000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:1rem}
+.mod-ov.on{opacity:1;pointer-events:all}
+.mod-box{background:var(--ivory);border-radius:var(--r3);max-width:790px;width:100%;max-height:90vh;overflow-y:auto;transform:perspective(1000px) rotateX(8deg) scale(.92);transition:transform .5s var(--ease2);box-shadow:0 60px 120px rgba(0,0,0,.44);position:relative}
+.mod-ov.on .mod-box{transform:perspective(1000px) rotateX(0) scale(1)}
+.mod-g{display:grid;grid-template-columns:1fr 1fr}
+.mod-img{background:var(--ivory2);border-radius:var(--r3) 0 0 var(--r3);overflow:hidden;min-height:390px;position:relative}
+.mod-img img{width:100%;height:100%;object-fit:cover}
+.mod-body{padding:2rem 1.65rem;display:flex;flex-direction:column;gap:.8rem}
+.mod-close{position:absolute;top:.95rem;right:.95rem;width:30px;height:30px;background:var(--ivory2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;z-index:10;font-size:.78rem;color:var(--ink2)}
+.mod-close:hover{background:var(--ink);color:var(--ivory)}
+.m-cat{font-size:.6rem;font-weight:700;letter-spacing:.1em;color:var(--rose);text-transform:uppercase}
+.m-name{font-family:var(--ff);font-size:1.65rem;color:var(--ink);line-height:1.2}
+.m-desc{font-size:.78rem;color:var(--ink2);line-height:1.75;font-weight:300}
+.m-ing{padding:.68rem;background:var(--ivory2);border-radius:var(--r2)}
+.m-ing span{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);display:block;margin-bottom:.3rem}
+.m-ing p{font-size:.68rem;color:var(--ink2);line-height:1.5}
+.m-price{font-family:var(--ff);font-size:1.75rem;color:var(--rose)}
+.m-acts{display:flex;gap:.6rem}
+.m-cbtn{flex:1;padding:.8rem;background:var(--ink);color:var(--ivory);border-radius:50px;font-size:.78rem;font-weight:600;transition:all .35s;cursor:pointer}
+.m-cbtn:hover{background:var(--rose)}
+.m-dr{display:flex;gap:.5rem;align-items:flex-start;padding:.68rem;background:var(--gold2);border-radius:var(--r2);border:1px solid rgba(192,144,64,.22)}
+.m-dr p{font-size:.67rem;color:var(--ink2);line-height:1.45}
+
+/* Cart drawer */
+.cart-ov{position:fixed;inset:0;background:rgba(26,23,16,.4);z-index:2000;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(3px)}
+.cart-ov.on{opacity:1;pointer-events:all}
+.cart-d{position:fixed;right:-370px;top:0;width:360px;height:100vh;background:var(--ivory);z-index:2001;box-shadow:-16px 0 50px rgba(0,0,0,.13);transition:right .5s var(--ease2);display:flex;flex-direction:column;overflow:hidden}
+.cart-d.on{right:0}
+.cart-top{padding:1.35rem;border-bottom:1px solid var(--ivory3);display:flex;justify-content:space-between;align-items:center}
+.cart-top h3{font-family:var(--ff);font-size:1.2rem;color:var(--ink)}
+.cart-cl{width:30px;height:30px;background:var(--ivory2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:.78rem;color:var(--ink2)}
+.cart-cl:hover{background:var(--ink);color:var(--ivory)}
+.cart-items{flex:1;overflow-y:auto;padding:1.05rem 1.3rem;display:flex;flex-direction:column;gap:.85rem}
+.ci{display:flex;gap:.8rem;padding:.8rem;background:var(--ivory2);border-radius:var(--r2)}
+.ci-img{width:50px;height:50px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.ci-inf{flex:1}
+.ci-n{font-size:.78rem;font-weight:600;color:var(--ink);margin-bottom:.1rem}
+.ci-p{font-family:var(--ff);font-size:.9rem;color:var(--rose)}
+.ci-rm{width:20px;height:20px;background:var(--ivory3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.58rem;color:var(--ink2);transition:all .3s;flex-shrink:0;align-self:flex-start}
+.ci-rm:hover{background:var(--rose);color:#fff}
+.cart-foot{padding:1.35rem;border-top:1px solid var(--ivory3)}
+.cart-tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem}
+.cart-tot span{font-size:.8rem;color:var(--ink2)}
+.cart-tot strong{font-family:var(--ff);font-size:1.3rem;color:var(--ink)}
+.btn-co{width:100%;padding:.92rem;background:var(--rose);color:#fff;border-radius:50px;font-size:.83rem;font-weight:600;letter-spacing:.04em;transition:all .35s;cursor:pointer}
+.btn-co:hover{background:var(--ink)}
+.cempty{text-align:center;padding:3rem 1rem;color:var(--ink3);font-size:.86rem}
+.cempty span{font-size:2.2rem;display:block;margin-bottom:.85rem}
+
+/* Mobile nav */
+.mob-nav{position:fixed;top:0;right:-100%;width:260px;height:100vh;background:var(--ivory);box-shadow:var(--sh2);z-index:999;padding:5rem 1.65rem 2rem;transition:right .4s;display:flex;flex-direction:column;gap:1.1rem}
+.mob-nav.on{right:0}
+.mob-nav a{font-size:.98rem;font-weight:500;color:var(--ink);padding:.4rem 0;border-bottom:1px solid var(--ivory3);display:block;cursor:pointer}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1100px){.prod-grid{grid-template-columns:repeat(2,1fr)}.ben-grid{grid-template-columns:repeat(2,1fr)}.ft-g{grid-template-columns:1fr 1fr}.adm-grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:920px){
+  nav,.hdr-call{display:none} .mob-ic{display:flex}
+  .hero{grid-template-columns:1fr;padding-top:105px;text-align:center;gap:2.6rem}
+  .hero p,.h-pills{margin-left:auto;margin-right:auto;justify-content:center}
+  .h-btns{justify-content:center}
+  .doc-grid{grid-template-columns:1fr} .r-grid{grid-template-columns:1fr}
+  .test-grid{grid-template-columns:1fr} .ing-grid{grid-template-columns:1fr}
+  .mod-g{grid-template-columns:1fr} .mod-img{min-height:200px;border-radius:var(--r3) var(--r3) 0 0}
+  header{padding:0 1.2rem}
+  .admin-sidebar{width:180px}
+  .ai-chat{left:1rem;width:calc(100vw - 2rem)}
+  .ai-fab{bottom:1.5rem;left:1.5rem}
+}
+@media(max-width:600px){
+  section{padding:4rem 4.5%}
+  .prod-grid{grid-template-columns:1fr 1fr} .ben-grid{grid-template-columns:1fr 1fr}
+  .certs-grid{grid-template-columns:1fr 1fr} .nl-form{flex-direction:column}
+  .ft-g{grid-template-columns:1fr} .bs-brand{font-size:2.2rem} .brand-stage{max-width:320px}
+  .ck-grid{grid-template-columns:1fr} .adm-grid-4{grid-template-columns:1fr 1fr}
+  .admin-sidebar{display:none}
+}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- ████████ LOADING SCREEN ████████ -->
+<div id="loader">
+  <div class="ld-orb1"></div>
+  <div class="ld-orb2"></div>
+  <div class="ld-inner">
+    <div class="ld-logo-wrap">
+      <div class="ld-ring"></div>
+      <div class="ld-ring2"></div>
+      <svg class="ld-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="ldg" cx="45%" cy="26%" r="74%"><stop offset="0%" stop-color="#F2DCC8"/><stop offset="55%" stop-color="#D09560"/><stop offset="100%" stop-color="#B87040"/></radialGradient>
+          <filter id="ldf"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="80" cy="80" r="74" fill="rgba(233,205,187,.18)" stroke="rgba(196,135,106,.22)" stroke-width="1.2"/>
+        <path d="M80 20C80 20 118 52 118 84C118 106 100.9 122 80 122C59.1 122 42 106 42 84C42 52 80 20 80 20Z" fill="url(#ldg)" filter="url(#ldf)" opacity=".96"/>
+        <path d="M80 36C80 36 106 60 106 84C106 96 100 106 90 114" stroke="rgba(255,255,255,.52)" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <line x1="80" y1="66" x2="80" y2="102" stroke="rgba(255,255,255,.9)" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="62" y1="84" x2="98" y2="84" stroke="rgba(255,255,255,.9)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="80" cy="44" r="3.5" fill="rgba(255,255,255,.68)"/>
+      </svg>
+    </div>
+    <div class="ld-brand">Derma<em>Veil</em></div>
+    <div class="ld-tagline">Clinical · Pure · Luminous</div>
+    <div class="ld-bar-wrap"><div class="ld-bar" id="ldBar"></div></div>
+    <div class="ld-pct" id="ldPct" style="font-size:.6rem;color:var(--ink3);letter-spacing:.06em">Loading…</div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-wrap"></div>
+
+<!-- ████████ HEADER ████████ -->
+<header id="hdr">
+  <a href="#" class="logo">
+    <svg class="logo-mk" viewBox="0 0 68 68" fill="none">
+      <defs><linearGradient id="lmk" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#D09560"/><stop offset="100%" stop-color="#C4876A"/></linearGradient><radialGradient id="lmk2" cx="42%" cy="28%" r="65%"><stop offset="0%" stop-color="#F2DCC8" stop-opacity=".7"/><stop offset="100%" stop-color="#C4876A" stop-opacity=".9"/></radialGradient></defs>
+      <circle cx="34" cy="34" r="32" fill="rgba(233,205,187,.22)" stroke="url(#lmk)" stroke-width="1"/>
+      <path d="M34 10C34 10 50 24 50 36C50 45.94 42.84 54 34 54C25.16 54 18 45.94 18 36C18 24 34 10 34 10Z" fill="url(#lmk2)"/>
+      <path d="M34 18C34 18 45 28 45 36C45 41.5 41.2 46.5 36 50" stroke="rgba(255,255,255,.5)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <line x1="34" y1="29" x2="34" y2="43" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="27" y1="36" x2="41" y2="36" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-tx"><span class="logo-n">Derma<em>Veil</em></span><span class="logo-s">Clinical Luxury Skincare</span></div>
+  </a>
+  <nav>
+    <a href="#products">Shop</a><a href="#doctor">Doctor</a><a href="#routine">Routines</a>
+    <a href="#ingredients">Ingredients</a><a href="#quiz">Skin Quiz</a><a href="#testimonials">Reviews</a>
+  </nav>
+  <div class="hdr-r">
+    <button class="tog" id="togBtn" aria-label="Dark mode"></button>
+    <div class="hdr-cart" id="cartBtn">🛒<span class="hdr-cc" id="cartCnt">0</span></div>
+    <!-- User / Auth button (dynamic) -->
+    <div class="hdr-user-wrap" id="hdrUserWrap">
+      <button class="btn-sec" id="hdrAuthBtn" style="padding:.4rem 1rem;font-size:.72rem" onclick="openAuth('login')">Sign In</button>
+      <div class="user-drop" id="userDrop">
+        <div class="ud-header"><div class="ud-name" id="udName">—</div><div class="ud-email" id="udEmail">—</div></div>
+        <div class="ud-item" onclick="openOrders()"><span class="ud-ico">📦</span>My Orders</div>
+        <div class="ud-item" onclick="openBook()"><span class="ud-ico">📅</span>Book Consultation</div>
+        <div class="ud-sep"></div>
+        <div class="ud-item" onclick="openAdmin()"><span class="ud-ico">⚙️</span>Admin Panel</div>
+        <div class="ud-sep"></div>
+        <div class="ud-item danger" onclick="logout()"><span class="ud-ico">↩️</span>Sign Out</div>
+      </div>
+    </div>
+    <a href="tel:+918001234567" class="hdr-call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>Call Doctor</a>
+    <button class="mob-ic" id="mobBtn"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mob-nav" id="mobNav">
+  <a href="#products">Shop</a><a href="#doctor">Our Doctor</a><a href="#routine">Routines</a>
+  <a href="#ingredients">Ingredients</a><a href="#quiz">Skin Quiz</a><a href="#testimonials">Reviews</a>
+  <a onclick="openAuth('login')">Sign In / Register</a>
+  <a href="tel:+918001234567" class="btn-consult" style="justify-content:center;margin-top:1rem;display:flex">📞 Call Dr. Sharma</a>
+</div>
+
+<!-- ████████ HERO ████████ -->
+<section class="hero" id="home">
+  <div class="hero-bg"><div class="hb1"></div><div class="hb2"></div><div class="hb3"></div></div>
+  <div class="hero-txt">
+    <div class="h-chip"><span class="chip-dot"></span>Doctor-Formulated · Clinically Proven</div>
+    <h1>Science of Skin.<span class="ita">Art of Glow.</span><span class="sub">Clinical Luxury Skincare</span></h1>
+    <p>Dermatologist-designed formulas built on clinical actives and pure botanicals — for visible radiance, real repair, and lasting skin health.</p>
+    <div class="h-btns">
+      <a href="#products" class="btn-pri"><span>Shop Collection</span></a>
+      <a href="#routine" class="btn-sec">Build My Routine →</a>
+    </div>
+    <div class="h-pills">
+      <span class="hpill">🔬 Clinically Tested</span>
+      <span class="hpill">🥼 Dermatologist Approved</span>
+      <span class="hpill">🌿 Clean Formula</span>
+      <span class="hpill">🐰 Cruelty Free</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="brand-stage">
+      <div class="bs-glow"></div><div class="bs-ring1"></div><div class="bs-ring2"></div><div class="bs-ring3"></div>
+      <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 500 500" fill="none" opacity=".3">
+        <circle cx="250" cy="20" r="3" fill="#C4876A"/><circle cx="346" cy="36" r="2.5" fill="#C09040"/>
+        <circle cx="424" cy="96" r="3" fill="#C4876A"/><circle cx="470" cy="184" r="2.5" fill="#C09040"/>
+        <circle cx="480" cy="250" r="3" fill="#C4876A"/><circle cx="470" cy="316" r="2.5" fill="#C09040"/>
+        <circle cx="424" cy="404" r="3" fill="#C4876A"/><circle cx="346" cy="464" r="2.5" fill="#C09040"/>
+        <circle cx="250" cy="480" r="3" fill="#C4876A"/><circle cx="154" cy="464" r="2.5" fill="#C09040"/>
+        <circle cx="76" cy="404" r="3" fill="#C4876A"/><circle cx="30" cy="316" r="2.5" fill="#C09040"/>
+        <circle cx="20" cy="250" r="3" fill="#C4876A"/><circle cx="30" cy="184" r="2.5" fill="#C09040"/>
+        <circle cx="76" cy="96" r="3" fill="#C4876A"/><circle cx="154" cy="36" r="2.5" fill="#C09040"/>
+      </svg>
+      <div class="bs-center">
+        <svg class="bs-logo-svg" width="125" height="125" viewBox="0 0 160 160" fill="none">
+          <defs><radialGradient id="hlg" cx="45%" cy="26%" r="74%"><stop offset="0%" stop-color="#F2DCC8"/><stop offset="55%" stop-color="#D09560"/><stop offset="100%" stop-color="#B87040"/></radialGradient><filter id="hf"><feGaussianBlur stdDeviation="5" result="bl"/><feMerge><feMergeNode in="bl"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="hlg2" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="rgba(242,220,200,.35)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+          <circle cx="80" cy="80" r="76" fill="url(#hlg2)" stroke="rgba(196,135,106,.2)" stroke-width="1.2"/>
+          <circle cx="80" cy="80" r="62" fill="none" stroke="rgba(192,144,64,.12)" stroke-width="1"/>
+          <path d="M80 20C80 20 118 52 118 84C118 106 100.9 122 80 122C59.1 122 42 106 42 84C42 52 80 20 80 20Z" fill="url(#hlg)" filter="url(#hf)" opacity=".96"/>
+          <path d="M80 36C80 36 106 60 106 84C106 96 100 106 90 114" stroke="rgba(255,255,255,.52)" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <line x1="80" y1="66" x2="80" y2="102" stroke="rgba(255,255,255,.9)" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="62" y1="84" x2="98" y2="84" stroke="rgba(255,255,255,.9)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="80" cy="44" r="3.5" fill="rgba(255,255,255,.68)"/>
+        </svg>
+        <div class="bs-divider"></div>
+        <div class="bs-brand">Derma<em>Veil</em></div>
+        <div class="bs-tagline">Clinical · Pure · Luminous</div>
+      </div>
+      <div class="fcard fc1"><div class="fc-ico">✨</div><div class="fc-lbl">Results in</div><div class="fc-val">14 Days</div><div class="fc-sub">Clinically measured</div></div>
+      <div class="fcard fc2"><div class="fc-ico">⭐</div><div class="fc-val">4.9 / 5</div><div class="fc-sub">50,000+ Reviews</div></div>
+      <div class="fcard fc3"><div class="fc-ico">🥼</div><div class="fc-lbl">Formulated by</div><div class="fc-val">Dr. Sharma</div><div class="fc-sub">MD, Harvard Fellow</div></div>
+      <div class="fcard fc4"><div class="fc-ico">🌿</div><div class="fc-val">100%</div><div class="fc-sub">Clean Ingredients</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-bar">
+  <div class="mq-track">
+    <span class="mq-item">🛡️ Dermatologist Approved</span><span class="mq-dot"></span><span class="mq-item">🔬 Clinically Tested</span><span class="mq-dot"></span><span class="mq-item">🐰 Cruelty Free</span><span class="mq-dot"></span><span class="mq-item">🌱 Vegan &amp; Sustainable</span><span class="mq-dot"></span><span class="mq-item">🏆 CDSCO Registered</span><span class="mq-dot"></span><span class="mq-item">📜 ISO 22716 GMP</span><span class="mq-dot"></span><span class="mq-item">✅ Patch Tested</span><span class="mq-dot"></span><span class="mq-item">🧬 3 Patents</span><span class="mq-dot"></span>
+    <span class="mq-item">🛡️ Dermatologist Approved</span><span class="mq-dot"></span><span class="mq-item">🔬 Clinically Tested</span><span class="mq-dot"></span><span class="mq-item">🐰 Cruelty Free</span><span class="mq-dot"></span><span class="mq-item">🌱 Vegan &amp; Sustainable</span><span class="mq-dot"></span><span class="mq-item">🏆 CDSCO Registered</span><span class="mq-dot"></span><span class="mq-item">📜 ISO 22716 GMP</span><span class="mq-dot"></span><span class="mq-item">✅ Patch Tested</span><span class="mq-dot"></span><span class="mq-item">🧬 3 Patents</span><span class="mq-dot"></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="si">
+    <div class="stat-item"><div class="stat-num" data-target="98">0</div><div class="stat-lbl">Customer Satisfaction %</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="50">0</div><div class="stat-lbl">Thousands of Happy Clients</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="15">0</div><div class="stat-lbl">Years Clinical Expertise</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="4">0</div><div class="stat-lbl">Core Products, Zero Filler</div></div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<section class="ba-sect" id="results">
+  <div class="si">
+    <div class="tag">Real Transformations</div>
+    <h2 class="h2">Visible Results in <em>14 Days</em></h2>
+    <p class="sub">Drag the slider. Real clients, zero filters, clinically documented.</p>
+    <div class="ba-wrap" id="baWrap">
+      <div class="ba-bg ba-after-bg"></div>
+      <svg style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:52%;z-index:3;pointer-events:none" viewBox="0 0 300 340" fill="none">
+        <defs><radialGradient id="sk1" cx="50%" cy="38%" r="58%"><stop offset="0%" stop-color="#F2C9A0"/><stop offset="70%" stop-color="#E0A870"/><stop offset="100%" stop-color="#C88040"/></radialGradient><filter id="bl1"><feGaussianBlur stdDeviation="3"/></filter><radialGradient id="gw1" cx="50%" cy="30%" r="50%"><stop offset="0%" stop-color="rgba(255,240,220,.6)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+        <path d="M115 260Q115 300 100 340L200 340Q185 300 185 260Z" fill="url(#sk1)" opacity=".85"/>
+        <ellipse cx="150" cy="175" rx="88" ry="105" fill="url(#sk1)"/>
+        <ellipse cx="100" cy="195" rx="30" ry="22" fill="rgba(230,130,100,.2)" filter="url(#bl1)"/>
+        <ellipse cx="200" cy="195" rx="30" ry="22" fill="rgba(230,130,100,.2)" filter="url(#bl1)"/>
+        <ellipse cx="150" cy="120" rx="55" ry="30" fill="url(#gw1)" opacity=".8"/>
+        <ellipse cx="112" cy="162" rx="18" ry="10" fill="#2A1A0A" opacity=".85"/><ellipse cx="112" cy="162" rx="11" ry="7" fill="#1A0A02"/><ellipse cx="108" cy="159" rx="4" ry="3" fill="rgba(255,255,255,.7)"/>
+        <ellipse cx="188" cy="162" rx="18" ry="10" fill="#2A1A0A" opacity=".85"/><ellipse cx="188" cy="162" rx="11" ry="7" fill="#1A0A02"/><ellipse cx="184" cy="159" rx="4" ry="3" fill="rgba(255,255,255,.7)"/>
+        <path d="M96 148Q112 140 130 145" stroke="#3A2010" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M170 145Q188 140 204 148" stroke="#3A2010" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M128 232Q150 246 172 232Q162 238 150 239Q138 238 128 232Z" fill="rgba(190,90,80,.55)"/>
+        <path d="M128 232Q150 225 172 232" stroke="rgba(170,70,60,.4)" stroke-width="1.5" fill="none"/>
+        <path d="M62 155Q60 80 150 68Q240 80 238 155Q230 90 150 82Q70 90 62 155Z" fill="#2A1508"/>
+        <path d="M68 135L70 130 L72 135 L77 137 L72 139 L70 144 L68 139 L63 137Z" fill="rgba(255,230,180,.85)"/>
+        <path d="M230 115L232 110 L234 115 L239 117 L234 119 L232 124 L230 119 L225 117Z" fill="rgba(255,230,180,.85)"/>
+        <circle cx="90" cy="110" r="3" fill="rgba(255,240,200,.7)"/><circle cx="215" cy="130" r="2.5" fill="rgba(255,240,200,.7)"/>
+      </svg>
+      <div class="ba-before-pane" id="baBefore">
+        <div class="ba-before-bg"></div>
+        <svg style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:52%;z-index:3;filter:saturate(.35) brightness(.88);pointer-events:none" viewBox="0 0 300 340" fill="none">
+          <defs><radialGradient id="sk2" cx="50%" cy="38%" r="58%"><stop offset="0%" stop-color="#F2C9A0"/><stop offset="70%" stop-color="#E0A870"/><stop offset="100%" stop-color="#C88040"/></radialGradient><filter id="bl2"><feGaussianBlur stdDeviation="3"/></filter></defs>
+          <path d="M115 260Q115 300 100 340L200 340Q185 300 185 260Z" fill="url(#sk2)" opacity=".85"/>
+          <ellipse cx="150" cy="175" rx="88" ry="105" fill="url(#sk2)"/>
+          <ellipse cx="100" cy="195" rx="30" ry="22" fill="rgba(150,100,80,.15)" filter="url(#bl2)"/>
+          <ellipse cx="200" cy="195" rx="30" ry="22" fill="rgba(150,100,80,.15)" filter="url(#bl2)"/>
+          <ellipse cx="112" cy="162" rx="18" ry="10" fill="#2A1A0A" opacity=".85"/><ellipse cx="112" cy="162" rx="11" ry="7" fill="#1A0A02"/><ellipse cx="108" cy="159" rx="4" ry="3" fill="rgba(255,255,255,.65)"/>
+          <ellipse cx="188" cy="162" rx="18" ry="10" fill="#2A1A0A" opacity=".85"/><ellipse cx="188" cy="162" rx="11" ry="7" fill="#1A0A02"/><ellipse cx="184" cy="159" rx="4" ry="3" fill="rgba(255,255,255,.65)"/>
+          <path d="M96 148Q112 140 130 145" stroke="#3A2010" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M170 145Q188 140 204 148" stroke="#3A2010" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M128 232Q150 246 172 232Q162 238 150 239Q138 238 128 232Z" fill="rgba(160,80,70,.45)"/>
+          <path d="M128 232Q150 225 172 232" stroke="rgba(140,60,50,.35)" stroke-width="1.5" fill="none"/>
+          <path d="M62 155Q60 80 150 68Q240 80 238 155Q230 90 150 82Q70 90 62 155Z" fill="#2A1508"/>
+          <circle cx="105" cy="180" r="6" fill="rgba(100,60,40,.18)"/><circle cx="195" cy="170" r="5" fill="rgba(100,60,40,.15)"/><circle cx="135" cy="155" r="4" fill="rgba(100,60,40,.12)"/>
+        </svg>
+      </div>
+      <span class="ba-lbl ba-lbl-before">BEFORE</span>
+      <span class="ba-lbl ba-lbl-after">AFTER</span>
+      <div class="ba-handle" id="baHandle"><div class="ba-hline"></div><div class="ba-hbtn">⇔</div></div>
+    </div>
+    <p style="text-align:center;margin-top:1rem;font-size:.66rem;color:var(--ink3)">*Illustrative. Results documented with Glow Serum Pro + 8-week DermaVeil routine.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="background:var(--ivory)">
+  <div class="si">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:.2rem">
+      <div><div class="tag">Bestsellers</div><h2 class="h2">Doctor-Approved <em>Formulas</em></h2></div>
+      <button class="btn-sec" onclick="showToast('Full product catalogue coming soon!','info')">View All →</button>
+    </div>
+    <div class="prod-grid">
+      <div class="pcard fu" onclick="openMod('p1')"><div class="p-img"><span class="pbadge pb">Bestseller</span><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&q=65" alt="Glow Serum Pro" loading="lazy"/><button class="p-qv">Quick View ↗</button></div><div class="p-info"><div class="p-cat">Brightening Serum</div><div class="p-name">Glow Serum Pro</div><div class="p-desc">15% Vitamin C · 5% Niacinamide · Hyaluronic Acid</div><div><span class="p-stars">★★★★★</span><span class="p-rev">(2,418)</span></div><div class="p-foot"><div><span class="p-old">₹3,499</span><span class="p-price">₹2,699</span></div><button class="btn-add" onclick="event.stopPropagation();addCart('Glow Serum Pro','2699','https://images.unsplash.com/photo-1556228720-195a672e8a03?w=100&q=55')">+</button></div><div class="dr-st"><span>🥼 Dr. Sharma's Pick</span></div></div></div>
+      <div class="pcard fu" onclick="openMod('p2')"><div class="p-img"><span class="pbadge pn">New</span><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&q=65" alt="Barrier Restore Cream" loading="lazy"/><button class="p-qv">Quick View ↗</button></div><div class="p-info"><div class="p-cat">Barrier Moisturizer</div><div class="p-name">Barrier Restore Cream</div><div class="p-desc">Ceramide NP · Peptide-7 · Squalane · Shea</div><div><span class="p-stars">★★★★★</span><span class="p-rev">(1,109)</span></div><div class="p-foot"><div><span class="p-price">₹2,199</span></div><button class="btn-add" onclick="event.stopPropagation();addCart('Barrier Restore Cream','2199','https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=100&q=55')">+</button></div><div class="dr-st"><span>🥼 Clinically Tested</span></div></div></div>
+      <div class="pcard fu" onclick="openMod('p3')"><div class="p-img"><span class="pbadge pd">Dr. Pick</span><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=65" alt="Retinol Night Elixir" loading="lazy"/><button class="p-qv">Quick View ↗</button></div><div class="p-info"><div class="p-cat">Night Repair</div><div class="p-name">Retinol Night Elixir</div><div class="p-desc">0.5% Retinol · Bakuchiol · Centella</div><div><span class="p-stars">★★★★☆</span><span class="p-rev">(876)</span></div><div class="p-foot"><div><span class="p-old">₹4,299</span><span class="p-price">₹3,499</span></div><button class="btn-add" onclick="event.stopPropagation();addCart('Retinol Night Elixir','3499','https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=100&q=55')">+</button></div><div class="dr-st"><span>🥼 Anti-Aging Pick</span></div></div></div>
+      <div class="pcard fu" onclick="openMod('p4')"><div class="p-img"><span class="pbadge pb">Top Rated</span><img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=500&q=65" alt="Gentle Foam Cleanser" loading="lazy"/><button class="p-qv">Quick View ↗</button></div><div class="p-info"><div class="p-cat">Daily Cleanser</div><div class="p-name">Gentle Foam Cleanser</div><div class="p-desc">pH-Balanced · Prebiotics · Aloe · Green Tea</div><div><span class="p-stars">★★★★★</span><span class="p-rev">(3,241)</span></div><div class="p-foot"><div><span class="p-price">₹1,299</span></div><button class="btn-add" onclick="event.stopPropagation();addCart('Gentle Foam Cleanser','1299','https://images.unsplash.com/photo-1612817288484-6f916006741a?w=100&q=55')">+</button></div><div class="dr-st"><span>🥼 Sensitive Skin Safe</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="doc-sect" id="doctor">
+  <div class="doc-grid">
+    <div class="doc-vis fu">
+      <div class="doc-tb"><span>Lead Formulator</span><strong>Board-Certified Dermatologist</strong></div>
+      <div class="doc-frame"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=700&q=70" alt="Dr. Priya Sharma" loading="lazy"/></div>
+      <div class="cert-card"><div class="cc-ico">🏆</div><h4>AIIMS New Delhi</h4><div class="cc-line"></div><p>MD Dermatology — Gold Medalist 2009</p><div class="cc-stars">★★★★★</div></div>
+    </div>
+    <div class="fu">
+      <div class="tag">Meet Our Expert</div>
+      <div class="doc-name">Dr. Priya Sharma</div>
+      <div class="doc-title">MD (Dermatology) · AIIMS Delhi · Harvard Cosmetic Dermatology Fellow</div>
+      <p class="doc-bio">With 15+ years in clinical and cosmetic dermatology, Dr. Sharma has pioneered the fusion of Ayurvedic botanicals with evidence-based actives. Every DermaVeil formula is personally reviewed, tested and signed off — clinic-grade care in your hands.</p>
+      <div class="quals">
+        <div class="qual"><div class="qi">🎓</div><div class="qt"><strong>MD Dermatology — AIIMS New Delhi (Gold Medal, 2009)</strong><span>India's top medical institution · Skin immunology specialisation</span></div></div>
+        <div class="qual"><div class="qi">🏥</div><div class="qt"><strong>Cosmetic Dermatology Fellow — Harvard Medical School</strong><span>Cutaneous biology & advanced cosmetic procedures · 2011–2013</span></div></div>
+        <div class="qual"><div class="qi">📜</div><div class="qt"><strong>Fellow — IADVL · Board-Certified</strong><span>12+ peer-reviewed publications in international journals</span></div></div>
+        <div class="qual"><div class="qi">⚗️</div><div class="qt"><strong>Clinical Formulator & Patent Holder</strong><span>3 patented nano-delivery systems across the DermaVeil range</span></div></div>
+      </div>
+      <div class="certs-grid">
+        <div class="cg"><div class="cg-i">🛡️</div><h5>CDSCO</h5><p>Govt registered</p></div>
+        <div class="cg"><div class="cg-i">🌿</div><h5>Ecocert</h5><p>Organic certified</p></div>
+        <div class="cg"><div class="cg-i">🐰</div><h5>Leaping Bunny</h5><p>Cruelty-free</p></div>
+        <div class="cg"><div class="cg-i">🔬</div><h5>ISO 22716</h5><p>GMP standard</p></div>
+        <div class="cg"><div class="cg-i">🌱</div><h5>Vegan Society</h5><p>Registered</p></div>
+        <div class="cg"><div class="cg-i">✅</div><h5>Patch Tested</h5><p>Clinically safe</p></div>
+      </div>
+      <div class="doc-cta">
+        <button class="btn-consult" onclick="openBook()"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>Book Consultation</button>
+        <a href="https://wa.me/918001234567" target="_blank" rel="noopener" class="btn-wa">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTINE -->
+<section id="routine" style="background:var(--ivory)">
+  <div class="si">
+    <div class="tag">Curated by Dr. Sharma</div>
+    <h2 class="h2">Your Complete <em>Daily Routine</em></h2>
+    <p class="sub">Clinically designed AM + PM protocol. Maximum results, zero overwhelm.</p>
+    <div class="r-tabs" style="margin-top:2rem">
+      <button class="r-tab on" id="tabAM" onclick="switchTab('am')">🌅 Morning</button>
+      <button class="r-tab" id="tabPM" onclick="switchTab('pm')">🌙 Evening</button>
+    </div>
+    <div id="rgAM" class="r-grid">
+      <div class="rcard fu" data-n="01"><div class="r-time">Step 1 · AM</div><div class="r-ico">🌊</div><h3>Cleanse</h3><p>pH-balanced foam removes overnight build-up without stripping moisture.</p><div class="rptags"><span class="rptag" onclick="openMod('p4')">Gentle Foam Cleanser ↗</span></div><div class="rtip"><strong>Dr. Tip:</strong> Lukewarm water, 30-sec massage, pat dry.</div></div>
+      <div class="rcard fu" data-n="02"><div class="r-time">Step 2 · AM</div><div class="r-ico">✨</div><h3>Brighten &amp; Hydrate</h3><p>Vitamin C + Niacinamide for antioxidant protection and tone evening.</p><div class="rptags"><span class="rptag" onclick="openMod('p1')">Glow Serum Pro ↗</span></div><div class="rtip"><strong>Dr. Tip:</strong> Apply on damp skin — 40% better absorption.</div></div>
+      <div class="rcard fu" data-n="03"><div class="r-time">Step 3 · AM</div><div class="r-ico">🛡️</div><h3>Moisturise &amp; Protect</h3><p>Seal actives + SPF 50. The #1 anti-aging step, non-negotiable.</p><div class="rptags"><span class="rptag" onclick="openMod('p2')">Barrier Restore Cream ↗</span></div></div>
+    </div>
+    <div id="rgPM" class="r-grid" style="display:none">
+      <div class="rcard fu" data-n="01"><div class="r-time">Step 1 · PM</div><div class="r-ico">🫧</div><h3>Double Cleanse</h3><p>Oil balm melts SPF + makeup, then foam for a clean slate.</p><div class="rptags"><span class="rptag">Melt Away Balm ↗</span><span class="rptag" onclick="openMod('p4')">Gentle Foam Cleanser ↗</span></div></div>
+      <div class="rcard fu" data-n="02"><div class="r-time">Step 2 · PM</div><div class="r-ico">🌙</div><h3>Repair &amp; Renew</h3><p>Retinol overnight — collagen stimulation on alternate nights, safely.</p><div class="rptags"><span class="rptag" onclick="openMod('p3')">Retinol Night Elixir ↗</span></div><div class="rtip"><strong>Dr. Tip:</strong> Start 2× weekly, build to nightly over 6–8 weeks.</div></div>
+      <div class="rcard fu" data-n="03"><div class="r-time">Step 3 · PM</div><div class="r-ico">💧</div><h3>Nourish &amp; Recover</h3><p>Barrier cream overnight — supports skin's natural nightly repair.</p><div class="rptags"><span class="rptag" onclick="openMod('p2')">Barrier Restore Cream ↗</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-sect" id="quiz">
+  <div class="quiz-in">
+    <div class="tag" style="justify-content:center;padding-left:0">Personalised</div>
+    <h2 class="h2">Find Your Perfect <em style="color:var(--gold)">Routine</em></h2>
+    <p class="sub">4 quick questions — Dr. Sharma's algorithm builds your ideal regimen.</p>
+    <div class="qdots" id="qdots"></div>
+    <div class="qq" id="qq"></div>
+    <div class="qopts" id="qopts"></div>
+    <div class="qres" id="qres"><h3 id="rtitle"></h3><p id="rtext"></p><a href="#products" class="qnxt" onclick="document.getElementById('qres').style.display='none';resetQ()">Shop My Routine →</a></div>
+    <button class="qnxt" id="qnxtBtn" onclick="nextQ()" style="display:none">Next →</button>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits" style="background:var(--ivory2)">
+  <div class="si">
+    <div class="tag">Why DermaVeil</div>
+    <h2 class="h2">Built Different. <em>Proven Better.</em></h2>
+    <div class="ben-grid">
+      <div class="bcard fu"><div class="bin"><span class="bico">🔬</span><h3>Clinical-Grade Actives</h3><p>Every ingredient at therapeutically effective concentrations — we always show the %.</p></div></div>
+      <div class="bcard fu"><div class="bin"><span class="bico">🌿</span><h3>100% Clean Formula</h3><p>No parabens, sulfates, or fragrance. Free from 1,400+ harmful substances.</p></div></div>
+      <div class="bcard fu"><div class="bin"><span class="bico">🧬</span><h3>Bioavailable Delivery</h3><p>Patented nano-encapsulation targets actives to the correct dermal layer.</p></div></div>
+      <div class="bcard fu"><div class="bin"><span class="bico">🥼</span><h3>Doctor-Formulated Always</h3><p>Every SKU reviewed and signed off by Dr. Sharma before launch.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ing-sect" id="ingredients">
+  <div class="si">
+    <div class="tag">Transparency First</div>
+    <h2 class="h2">Star <em>Ingredients</em></h2>
+    <p class="sub">Every active, every concentration, every reference — because your skin deserves honesty.</p>
+    <div class="ing-grid">
+      <div class="icard fu"><em>🍊</em><h3>Vitamin C (15%)</h3><p>Stable L-Ascorbic Acid. Brightens hyperpigmentation, boosts collagen 20% in 8 weeks.</p><span class="itag">Antioxidant</span></div>
+      <div class="icard fu"><em>🫙</em><h3>Niacinamide (5%)</h3><p>Reduces pores, regulates sebum, fades dark spots, strengthens barrier.</p><span class="itag">Brightening</span></div>
+      <div class="icard fu"><em>💎</em><h3>Hyaluronic Acid</h3><p>Triple-weight: 72-hour hydration at surface, mid-dermis, and deep dermis.</p><span class="itag">Hydration</span></div>
+      <div class="icard fu"><em>🧴</em><h3>Ceramide NP + AP</h3><p>Mirrors skin's own lipid matrix — rebuilds barrier and locks moisture in.</p><span class="itag">Barrier Repair</span></div>
+      <div class="icard fu"><em>🌿</em><h3>Bakuchiol</h3><p>Plant retinol — equivalent anti-aging results, zero irritation. Safe for pregnancy.</p><span class="itag">Anti-Aging</span></div>
+      <div class="icard fu"><em>🍃</em><h3>Centella Asiatica</h3><p>Ayurvedic healer — calms redness, induces collagen via fibroblast activation.</p><span class="itag">Calming</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--ivory)">
+  <div class="si">
+    <div class="tag">Real Results</div>
+    <h2 class="h2">What Our <em>Clients Say</em></h2>
+    <div class="test-grid">
+      <div class="tcard fu"><div class="t-stars">★★★★★</div><p class="t-txt">"After years of hyperpigmentation, Glow Serum changed my skin in 6 weeks. The ingredient transparency made me trust them from day one."</p><div class="t-auth"><img src="https://i.pravatar.cc/100?img=47" alt="Aarav" class="t-av"/><div><div class="t-name">Aarav Mehta</div><div class="t-inf">Mumbai</div><div class="t-ok">✅ Verified Buyer</div></div></div></div>
+      <div class="tcard fu"><div class="t-stars">★★★★★</div><p class="t-txt">"Sensitive, rosacea-prone — finally a brand that doesn't irritate. Dr. Sharma's consultation was incredible. She genuinely cares."</p><div class="t-auth"><img src="https://i.pravatar.cc/100?img=32" alt="Sneha" class="t-av"/><div><div class="t-name">Sneha Kapoor</div><div class="t-inf">Delhi</div><div class="t-ok">✅ Verified Buyer</div></div></div></div>
+      <div class="tcard fu"><div class="t-stars">★★★★★</div><p class="t-txt">"Retinol Night Elixir — no peeling, just smooth plump skin after 4 weeks. The routine guide is genius-level stuff."</p><div class="t-auth"><img src="https://i.pravatar.cc/100?img=8" alt="Rohan" class="t-av"/><div><div class="t-name">Rohan Verma</div><div class="t-inf">Bangalore</div><div class="t-ok">✅ Verified Buyer</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nl-sect">
+  <div class="nl-in">
+    <div class="tag" style="justify-content:center;padding-left:0">Exclusive Access</div>
+    <h2 class="h2">Skin Intelligence, <em>Weekly</em></h2>
+    <p>Join 40,000+ members for Dr. Sharma's tips, new launches &amp; member-only offers.</p>
+    <form class="nl-form" onsubmit="handleNL(event)">
+      <input type="email" placeholder="Your email address" required/>
+      <button type="submit">Join Free</button>
+    </form>
+    <p style="font-size:.62rem;color:var(--ink3);margin-top:.8rem">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:1180px;margin:0 auto">
+    <div class="ft-g">
+      <div>
+        <div class="ft-lo">
+          <svg class="ft-li" viewBox="0 0 68 68" fill="none"><defs><linearGradient id="ftlg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#D09560"/><stop offset="100%" stop-color="#C4876A"/></linearGradient></defs><circle cx="34" cy="34" r="32" fill="rgba(233,205,187,.15)" stroke="url(#ftlg)" stroke-width="1"/><path d="M34 10C34 10 50 24 50 36C50 45.94 42.84 54 34 54C25.16 54 18 45.94 18 36C18 24 34 10 34 10Z" fill="url(#ftlg)" opacity=".82"/><line x1="34" y1="29" x2="34" y2="43" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round"/><line x1="27" y1="36" x2="41" y2="36" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="ft-lt">Derma<em>Veil</em></span>
+        </div>
+        <p class="ft-bio">Premium dermatologist-formulated skincare. Science-backed, clinically proven, completely clean. Formulated in India.</p>
+        <div class="ft-soc"><span class="soc">📷</span><span class="soc">f</span><span class="soc">▶</span><span class="soc">✕</span></div>
+      </div>
+      <div class="ft-col"><h4>Shop</h4><a>Serums</a><a>Moisturizers</a><a>Cleansers</a><a>Eye Care</a><a>Bundles</a></div>
+      <div class="ft-col"><h4>Company</h4><a>About Us</a><a>Dr. Sharma</a><a>Research</a><a>Sustainability</a><a>Blog</a></div>
+      <div class="ft-col"><h4>Support</h4><a href="tel:+918001234567">📞 +91 800-123-4567</a><a href="mailto:hello@dermaveil.in">✉ hello@dermaveil.in</a><a onclick="openBook()">Book Consultation</a><a>Returns</a><a>Track Order</a></div>
+    </div>
+    <div class="ft-btm">
+      <p>© 2026 DermaVeil Skincare Pvt. Ltd. · All rights reserved</p>
+      <div class="ft-pills"><span class="ftpill">Cruelty Free</span><span class="ftpill">Vegan</span><span class="ftpill">CDSCO</span><span class="ftpill">ISO 22716</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ████████ AUTH MODAL ████████ -->
+<div class="auth-ov" id="authOv">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <div class="auth-logo">
+      <svg width="30" height="30" viewBox="0 0 68 68" fill="none"><defs><linearGradient id="alg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#D09560"/><stop offset="100%" stop-color="#C4876A"/></linearGradient></defs><circle cx="34" cy="34" r="32" fill="rgba(233,205,187,.22)" stroke="url(#alg)" stroke-width="1"/><path d="M34 10C34 10 50 24 50 36C50 45.94 42.84 54 34 54C25.16 54 18 45.94 18 36C18 24 34 10 34 10Z" fill="url(#alg)"/><line x1="34" y1="29" x2="34" y2="43" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/><line x1="27" y1="36" x2="41" y2="36" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Derma<em>Veil</em></span>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab on" id="authTabLogin" onclick="switchAuthTab('login')">Sign In</div>
+      <div class="auth-tab" id="authTabReg" onclick="switchAuthTab('register')">Create Account</div>
+    </div>
+    <!-- Login form -->
+    <div id="authLoginForm">
+      <!-- Google button -->
+      <button class="btn-google" onclick="googleAuth()">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-divider" style="margin:.9rem 0">or sign in with email</div>
+      <div class="auth-form">
+        <div class="auth-field"><label>Email Address</label><input type="email" id="loginEmail" placeholder="hello@example.com"/></div>
+        <div class="auth-field"><label>Password</label><input type="password" id="loginPass" placeholder="Your password"/></div>
+        <div class="auth-forgot" onclick="showToast('Password reset link sent to your email!','info')">Forgot password?</div>
+        <button class="btn-auth-submit" onclick="doLogin()">Sign In →</button>
+        <div class="auth-footer-txt">Don't have an account? <a onclick="switchAuthTab('register')">Create one</a></div>
+      </div>
+    </div>
+    <!-- Register form -->
+    <div id="authRegForm" style="display:none">
+      <button class="btn-google" onclick="googleAuth()">
+        <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-divider" style="margin:.9rem 0">or create with email</div>
+      <div class="auth-form">
+        <div class="auth-field"><label>Full Name</label><input type="text" id="regName" placeholder="Your full name"/></div>
+        <div class="auth-field"><label>Email Address</label><input type="email" id="regEmail" placeholder="hello@example.com"/></div>
+        <div class="auth-field"><label>Password</label><input type="password" id="regPass" placeholder="Min. 6 characters"/></div>
+        <div class="auth-field"><label>Phone (for consultations)</label><input type="tel" id="regPhone" placeholder="+91 XXXXXXXXXX"/></div>
+        <button class="btn-auth-submit" onclick="doRegister()">Create Account →</button>
+        <div class="auth-footer-txt">Already have an account? <a onclick="switchAuthTab('login')">Sign in</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ CHECKOUT MODAL ████████ -->
+<div class="ck-ov" id="ckOv">
+  <div class="ck-box">
+    <button class="ck-close" onclick="closeCk()">✕</button>
+    <div class="ck-title" id="ckTitle">Checkout</div>
+    <div class="ck-steps">
+      <span class="ck-step on" id="cks1">📦 Details</span>
+      <span class="ck-step" id="cks2">💳 Payment</span>
+      <span class="ck-step" id="cks3">✅ Confirm</span>
+    </div>
+    <div id="ckStep1">
+      <div class="ck-order-summary" id="ckSummary"></div>
+      <div class="ck-grid">
+        <div class="ck-field"><label>First Name</label><input type="text" id="ckFn" placeholder="Aarav"/></div>
+        <div class="ck-field"><label>Last Name</label><input type="text" id="ckLn" placeholder="Mehta"/></div>
+        <div class="ck-field full"><label>Email</label><input type="email" id="ckEmail" placeholder="hello@example.com"/></div>
+        <div class="ck-field full"><label>Phone</label><input type="tel" id="ckPhone" placeholder="+91 XXXXXXXXXX"/></div>
+        <div class="ck-field full"><label>Delivery Address</label><input type="text" id="ckAddr" placeholder="Flat / House No., Street, Area"/></div>
+        <div class="ck-field"><label>City</label><input type="text" id="ckCity" placeholder="Mumbai"/></div>
+        <div class="ck-field"><label>PIN Code</label><input type="text" id="ckPin" placeholder="400001"/></div>
+        <div class="ck-field full"><label>State</label>
+          <select id="ckState"><option>Select State</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Tamil Nadu</option><option>Gujarat</option><option>Rajasthan</option><option>West Bengal</option><option>Telangana</option><option>Uttar Pradesh</option><option>Other</option></select>
+        </div>
+      </div>
+      <button class="btn-place-order" onclick="goToPayment()">Continue to Payment →</button>
+    </div>
+    <div id="ckStep2" style="display:none">
+      <div class="ck-order-summary" id="ckSummary2"></div>
+      <div style="font-size:.78rem;font-weight:600;color:var(--ink2);margin-bottom:.8rem;letter-spacing:.06em;text-transform:uppercase">Choose Payment Method</div>
+      <div class="payment-methods">
+        <div class="pay-opt" onclick="selectPay(this,'upi')"><span class="pay-ico">📱</span>UPI / GPay</div>
+        <div class="pay-opt" onclick="selectPay(this,'card')"><span class="pay-ico">💳</span>Credit / Debit Card</div>
+        <div class="pay-opt" onclick="selectPay(this,'netbanking')"><span class="pay-ico">🏦</span>Net Banking</div>
+        <div class="pay-opt" onclick="selectPay(this,'cod')"><span class="pay-ico">💵</span>Cash on Delivery</div>
+      </div>
+      <div id="upiField" style="display:none;margin-bottom:1rem">
+        <div class="ck-field"><label>UPI ID</label><input type="text" id="upiId" placeholder="yourname@upi"/></div>
+      </div>
+      <div id="cardFields" style="display:none;margin-bottom:1rem">
+        <div class="ck-grid">
+          <div class="ck-field full"><label>Card Number</label><input type="text" id="cardNum" placeholder="XXXX XXXX XXXX XXXX" maxlength="19"/></div>
+          <div class="ck-field"><label>Expiry</label><input type="text" id="cardExp" placeholder="MM/YY" maxlength="5"/></div>
+          <div class="ck-field"><label>CVV</label><input type="text" id="cardCvv" placeholder="•••" maxlength="3"/></div>
+        </div>
+      </div>
+      <button class="btn-place-order" onclick="placeOrder()">Place Order →</button>
+    </div>
+    <div id="ckStep3" style="display:none">
+      <div class="order-success">
+        <span class="suc-icon">🎉</span>
+        <h3>Order Placed!</h3>
+        <p>Thank you for your order. Dr. Sharma's team will dispatch within 24 hours.</p>
+        <div class="order-id" id="orderIdDisplay"></div>
+        <p style="margin-top:.8rem;font-size:.78rem;color:var(--ink2)">You'll receive a confirmation on your registered email.</p>
+        <button class="btn-place-order" style="margin-top:1.5rem;max-width:240px;margin-left:auto;margin-right:auto" onclick="closeCk();openOrders()">Track My Order →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ ORDERS PAGE ████████ -->
+<div class="orders-ov" id="ordersOv">
+  <div class="orders-inner">
+    <div class="orders-hdr">
+      <div class="orders-back" onclick="document.getElementById('ordersOv').classList.remove('on')">←</div>
+      <div>
+        <h2 style="font-family:var(--ff);font-size:1.8rem;color:var(--ink)">My Orders</h2>
+        <p style="font-size:.8rem;color:var(--ink2);font-weight:300">Your DermaVeil order history</p>
+      </div>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<!-- ████████ CONSULTATION BOOKING ████████ -->
+<div class="book-ov" id="bookOv">
+  <div class="book-box">
+    <button class="book-close" onclick="closeBook()">✕</button>
+    <div class="book-title">Book a Consultation</div>
+    <p class="book-sub">Schedule a free 20-min skin consultation with Dr. Priya Sharma</p>
+    <form class="book-form" onsubmit="submitBooking(event)">
+      <div class="book-field"><label>Your Name</label><input type="text" id="bkName" placeholder="Full name" required/></div>
+      <div class="book-field"><label>Email</label><input type="email" id="bkEmail" placeholder="hello@example.com" required/></div>
+      <div class="book-field"><label>Phone</label><input type="tel" id="bkPhone" placeholder="+91 XXXXXXXXXX" required/></div>
+      <div class="book-field"><label>Skin Concern</label>
+        <select id="bkConcern" required>
+          <option value="">Select your main concern</option>
+          <option>Hyperpigmentation / Dark Spots</option><option>Acne &amp; Breakouts</option>
+          <option>Dryness &amp; Dehydration</option><option>Anti-Aging &amp; Fine Lines</option>
+          <option>Sensitivity &amp; Redness</option><option>General Skin Health</option>
+        </select>
+      </div>
+      <div class="book-field"><label>Preferred Date</label><input type="date" id="bkDate" required/></div>
+      <div class="book-field">
+        <label>Preferred Time Slot</label>
+        <div class="time-slots">
+          <div class="slot" onclick="selectSlot(this)">9:00 AM</div>
+          <div class="slot" onclick="selectSlot(this)">10:30 AM</div>
+          <div class="slot" onclick="selectSlot(this)">12:00 PM</div>
+          <div class="slot booked">2:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">3:30 PM</div>
+          <div class="slot" onclick="selectSlot(this)">5:00 PM</div>
+        </div>
+      </div>
+      <div class="book-field"><label>Additional Notes (Optional)</label><textarea id="bkNotes" rows="2" placeholder="Tell Dr. Sharma anything helpful about your skin…"></textarea></div>
+      <button type="submit" class="btn-book-submit">Confirm Booking →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ████████ ADMIN PANEL ████████ -->
+<div class="admin-ov" id="adminOv">
+  <div class="admin-hdr">
+    <div class="admin-hdr-logo">
+      <svg width="22" height="22" viewBox="0 0 68 68" fill="none"><defs><linearGradient id="adlg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#D09560"/><stop offset="100%" stop-color="#C4876A"/></linearGradient></defs><circle cx="34" cy="34" r="32" fill="rgba(233,205,187,.2)" stroke="url(#adlg)" stroke-width="1"/><path d="M34 10C34 10 50 24 50 36C50 45.94 42.84 54 34 54C25.16 54 18 45.94 18 36C18 24 34 10 34 10Z" fill="url(#adlg)"/><line x1="34" y1="29" x2="34" y2="43" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/><line x1="27" y1="36" x2="41" y2="36" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/></svg>
+      Derma<em>Veil</em> — Admin
+    </div>
+    <button class="adm-close" onclick="closeAdmin()">← Back to Site</button>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar">
+      <div class="admin-nav-item on" onclick="showAdmPanel('dashboard',this)"><span class="nav-ico">📊</span>Dashboard</div>
+      <div class="admin-nav-item" onclick="showAdmPanel('orders',this)"><span class="nav-ico">📦</span>Orders</div>
+      <div class="admin-nav-item" onclick="showAdmPanel('products',this)"><span class="nav-ico">🧴</span>Products</div>
+      <div class="admin-nav-item" onclick="showAdmPanel('customers',this)"><span class="nav-ico">👥</span>Customers</div>
+      <div class="admin-nav-item" onclick="showAdmPanel('consultations',this)"><span class="nav-ico">📅</span>Consultations</div>
+      <div class="admin-nav-item" onclick="showAdmPanel('analytics',this)"><span class="nav-ico">📈</span>Analytics</div>
+    </div>
+    <div class="admin-content">
+      <!-- Admin login gate -->
+      <div id="admLoginGate">
+        <div class="adm-login">
+          <h2>Admin Login</h2>
+          <div class="adm-login-field"><label>Username</label><input type="text" id="admUser" placeholder="admin"/></div>
+          <div class="adm-login-field"><label>Password</label><input type="password" id="admPass" placeholder="password"/></div>
+          <button class="btn-place-order" style="margin-top:.5rem" onclick="doAdminLogin()">Login →</button>
+          <p style="font-size:.68rem;color:var(--ink3);margin-top:.8rem;text-align:center">Demo: admin / admin123</p>
+        </div>
+      </div>
+      <!-- Admin panels (hidden until login) -->
+      <div id="admPanels" style="display:none">
+        <!-- Dashboard -->
+        <div class="admin-panel on" id="adm-dashboard">
+          <h2 class="adm-h2">Dashboard Overview</h2>
+          <div class="adm-grid-4">
+            <div class="adm-stat"><div class="adm-stat-val" id="admStatOrders">0</div><div class="adm-stat-lbl">Total Orders</div></div>
+            <div class="adm-stat"><div class="adm-stat-val" id="admStatRevenue">₹0</div><div class="adm-stat-lbl">Total Revenue</div></div>
+            <div class="adm-stat"><div class="adm-stat-val" id="admStatCustomers">0</div><div class="adm-stat-lbl">Registered Users</div></div>
+            <div class="adm-stat"><div class="adm-stat-val" id="admStatConsults">0</div><div class="adm-stat-lbl">Consultations</div></div>
+          </div>
+          <h3 class="adm-h2" style="font-size:1.2rem">Recent Orders</h3>
+          <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="admRecentOrders"></tbody></table></div>
+        </div>
+        <!-- Orders panel -->
+        <div class="admin-panel" id="adm-orders">
+          <h2 class="adm-h2">All Orders</h2>
+          <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admAllOrders"></tbody></table></div>
+        </div>
+        <!-- Products panel -->
+        <div class="admin-panel" id="adm-products">
+          <h2 class="adm-h2">Products</h2>
+          <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="admProductsTable"></tbody></table></div>
+        </div>
+        <!-- Customers panel -->
+        <div class="admin-panel" id="adm-customers">
+          <h2 class="adm-h2">Customers</h2>
+          <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Joined</th></tr></thead><tbody id="admCustomersTable"></tbody></table></div>
+        </div>
+        <!-- Consultations panel -->
+        <div class="admin-panel" id="adm-consultations">
+          <h2 class="adm-h2">Consultation Bookings</h2>
+          <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Name</th><th>Email</th><th>Concern</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody id="admConsultsTable"></tbody></table></div>
+        </div>
+        <!-- Analytics -->
+        <div class="admin-panel" id="adm-analytics">
+          <h2 class="adm-h2">Analytics</h2>
+          <div class="adm-grid-4">
+            <div class="adm-stat"><div class="adm-stat-val" id="admBestProd">—</div><div class="adm-stat-lbl">Best Selling Product</div></div>
+            <div class="adm-stat"><div class="adm-stat-val" id="admAvgOrder">₹0</div><div class="adm-stat-lbl">Avg Order Value</div></div>
+            <div class="adm-stat"><div class="adm-stat-val" id="admConvRate">0%</div><div class="adm-stat-lbl">Conversion Rate</div></div>
+            <div class="adm-stat"><div class="adm-stat-val" id="admReturnRate">0%</div><div class="adm-stat-lbl">Return Customer Rate</div></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--ink2);padding:1rem;background:var(--card);border-radius:var(--r2);line-height:1.7">📊 <strong>Connect your database and analytics API</strong> to see real charts here. Placeholder: integrate with Google Analytics, Mixpanel, or your own backend aggregations endpoint at <code style="background:var(--ivory3);padding:.15rem .4rem;border-radius:4px;font-size:.78rem">/api/analytics</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ AI CHAT ████████ -->
+<div class="ai-fab" id="aiFab" onclick="toggleChat()" title="AI Skin Consultant">
+  🤖
+  <span class="ai-fab-label">Dr. Veil AI</span>
+</div>
+<div class="ai-chat" id="aiChat">
+  <div class="ai-chat-hdr">
+    <div class="ai-avatar">🥼</div>
+    <div class="ai-hdr-info">
+      <h4>Dr. Veil AI</h4>
+      <span><span class="ai-online"></span>Online · Powered by Claude</span>
+    </div>
+    <div class="ai-chat-close" onclick="toggleChat()">✕</div>
+  </div>
+  <div class="ai-msgs" id="aiMsgs">
+    <div class="msg msg-ai"><div class="msg-bubble">Hi! 👋 I'm Dr. Veil AI, your personal skin consultant. Tell me about your skin concerns and I'll recommend the perfect DermaVeil routine for you!</div><div class="msg-time">Just now</div></div>
+  </div>
+  <div class="ai-quick-btns">
+    <button class="ai-qbtn" onclick="quickMsg('My skin is dry and dull')">Dry &amp; Dull Skin</button>
+    <button class="ai-qbtn" onclick="quickMsg('I have acne and oily skin')">Acne / Oily</button>
+    <button class="ai-qbtn" onclick="quickMsg('I want anti-aging routine')">Anti-Aging</button>
+    <button class="ai-qbtn" onclick="quickMsg('I have sensitive skin')">Sensitive Skin</button>
+  </div>
+  <div class="ai-input-row">
+    <input class="ai-input" id="aiInput" placeholder="Ask about your skin…" onkeydown="if(event.key==='Enter')sendAiMsg()"/>
+    <button class="ai-send" onclick="sendAiMsg()">→</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="mod-ov" id="modOv" role="dialog">
+  <div class="mod-box">
+    <button class="mod-close" onclick="closeMod()">✕</button>
+    <div class="mod-g">
+      <div class="mod-img"><img id="mImg" src="" alt=""/></div>
+      <div class="mod-body">
+        <div class="m-cat" id="mCat"></div>
+        <div class="m-name" id="mName"></div>
+        <div class="t-stars">★★★★★</div>
+        <div class="m-desc" id="mDesc"></div>
+        <div class="m-ing"><span>Key Ingredients</span><p id="mIngr"></p></div>
+        <div class="m-dr"><span style="font-size:1rem">🥼</span><p id="mDr"></p></div>
+        <div class="m-price" id="mPrice"></div>
+        <div class="m-acts">
+          <button class="m-cbtn" id="mCBtn">Add to Routine 🛒</button>
+          <button class="btn-consult" onclick="openBook()" style="padding:.8rem 1.1rem;font-size:.74rem">📅 Book Consult</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-ov" id="cartOv" onclick="closeCart()"></div>
+<div class="cart-d" id="cartD">
+  <div class="cart-top"><h3>Your Routine 🛒</h3><button class="cart-cl" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-tot"><span>Total</span><strong id="cartTot">₹0</strong></div>
+    <button class="btn-co" onclick="closeCart();openCheckout()">Checkout →</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   LOADING SCREEN
+══════════════════════════════════════════ */
+(function(){
+  let p=0;
+  const bar=document.getElementById('ldBar');
+  const pct=document.getElementById('ldPct');
+  const loader=document.getElementById('loader');
+  const iv=setInterval(()=>{
+    p+=Math.random()*18+4;
+    if(p>100)p=100;
+    pct.textContent=Math.floor(p)+'%';
+    if(p>=100){
+      clearInterval(iv);
+      setTimeout(()=>{
+        loader.classList.add('hide');
+        document.body.style.overflow='';
+      },400);
+    }
+  },120);
+  document.body.style.overflow='hidden';
+})();
+
+/* ══════════════════════════════════════════
+   PRODUCT DATA
+══════════════════════════════════════════ */
+const PD={
+  p1:{img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=70',cat:'Brightening Serum',name:'Glow Serum Pro',desc:'Hero brightening serum — 15% L-Ascorbic Acid + 5% Niacinamide in a patented nano-delivery system. Visibly reduces dark spots in 14 days.',ing:'L-Ascorbic Acid 15%, Niacinamide 5%, Hyaluronic Acid (triple-weight), Ferulic Acid, Vitamin E',dr:'Dr. Sharma: "15% Vitamin C is the clinical threshold for real brightening. Ferulic Acid doubles efficacy."',price:'₹2,699',priceNum:2699},
+  p2:{img:'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800&q=70',cat:'Barrier Moisturizer',name:'Barrier Restore Cream',desc:'Rich-yet-lightweight formula that rebuilds a compromised barrier. Ceramide NP and AP mirror skin\'s own lipid matrix.',ing:'Ceramide NP, Ceramide AP, Peptide-7, Squalane, Shea Butter, Niacinamide 2%, Cholesterol',dr:'Dr. Sharma: "I prescribe this after every clinic procedure — for everyday barrier care, all skin types."',price:'₹2,199',priceNum:2199},
+  p3:{img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=70',cat:'Night Repair Elixir',name:'Retinol Night Elixir',desc:'Next-gen encapsulated retinol releases gradually overnight — anti-aging without irritation. Paired with Bakuchiol.',ing:'Encapsulated Retinol 0.5%, Bakuchiol 1%, Centella Asiatica, Squalane, Peptide Complex, Bisabolol',dr:'Dr. Sharma: "Encapsulation gives retinol results with 90% less irritation — equivalent to 0.025% tretinoin."',price:'₹3,499',priceNum:3499},
+  p4:{img:'https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&q=70',cat:'Daily Cleanser',name:'Gentle Foam Cleanser',desc:'pH 5.5 foam removes impurities and SPF while preserving the acid mantle and microbiome.',ing:'Cocamidopropyl Betaine, Aloe Barbadensis, Green Tea Extract, Prebiotic Complex, Panthenol, Allantoin',dr:'Dr. Sharma: "Most cleansers damage the barrier before your routine starts. This one doesn\'t."',price:'₹1,299',priceNum:1299}
+};
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+function showToast(msg,type='info',duration=3500){
+  const w=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  const icons={success:'✅',error:'❌',info:'💬'};
+  t.innerHTML=`<span>${icons[type]||'💬'}</span><span>${msg}</span>`;
+  w.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),500);},duration);
+}
+
+/* ══════════════════════════════════════════
+   ─── BACKEND: DB (localStorage mock) ────
+   When you deploy, swap these functions
+   to fetch('/api/...') calls. Each function
+   has a comment showing the expected endpoint.
+══════════════════════════════════════════ */
+const DB={
+  /* GET /api/users */
+  getUsers:()=>JSON.parse(localStorage.getItem('dv_users')||'[]'),
+  /* POST /api/users */
+  saveUsers:u=>localStorage.setItem('dv_users',JSON.stringify(u)),
+  /* GET /api/orders */
+  getOrders:()=>JSON.parse(localStorage.getItem('dv_orders')||'[]'),
+  /* POST /api/orders */
+  saveOrders:o=>localStorage.setItem('dv_orders',JSON.stringify(o)),
+  /* GET /api/consultations */
+  getConsultations:()=>JSON.parse(localStorage.getItem('dv_consultations')||'[]'),
+  /* POST /api/consultations */
+  saveConsultations:c=>localStorage.setItem('dv_consultations',JSON.stringify(c)),
+  /* GET /api/session */
+  getSession:()=>JSON.parse(localStorage.getItem('dv_session')||'null'),
+  /* POST /api/session */
+  saveSession:s=>localStorage.setItem('dv_session',JSON.stringify(s)),
+  /* DELETE /api/session */
+  clearSession:()=>localStorage.removeItem('dv_session'),
+};
+
+/* ══════════════════════════════════════════
+   AUTH
+══════════════════════════════════════════ */
+let currentUser=DB.getSession();
+
+function openAuth(tab='login'){
+  document.getElementById('authOv').classList.add('on');
+  switchAuthTab(tab);
+  document.body.style.overflow='hidden';
+}
+function closeAuth(){
+  document.getElementById('authOv').classList.remove('on');
+  document.body.style.overflow='';
+}
+function switchAuthTab(tab){
+  document.getElementById('authTabLogin').classList.toggle('on',tab==='login');
+  document.getElementById('authTabReg').classList.toggle('on',tab==='register');
+  document.getElementById('authLoginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('authRegForm').style.display=tab==='register'?'block':'none';
+}
+
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  if(!email||!pass){showToast('Please fill in all fields','error');return;}
+  const users=DB.getUsers();
+  const user=users.find(u=>u.email===email&&u.password===pass);
+  if(!user){showToast('Invalid email or password','error');return;}
+  currentUser=user;
+  DB.saveSession(user);
+  closeAuth();
+  updateHdrUser();
+  showToast(`Welcome back, ${user.name.split(' ')[0]}! 👋`,'success');
+}
+
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value;
+  const phone=document.getElementById('regPhone').value.trim();
+  if(!name||!email||!pass){showToast('Please fill in all required fields','error');return;}
+  if(pass.length<6){showToast('Password must be at least 6 characters','error');return;}
+  const users=DB.getUsers();
+  if(users.find(u=>u.email===email)){showToast('Account already exists. Please sign in.','error');return;}
+  const user={id:'u_'+Date.now(),name,email,password:pass,phone,joined:new Date().toLocaleDateString('en-IN'),avatar:name.charAt(0).toUpperCase()};
+  users.push(user);
+  DB.saveUsers(users);
+  currentUser=user;
+  DB.saveSession(user);
+  closeAuth();
+  updateHdrUser();
+  showToast(`Welcome to DermaVeil, ${name.split(' ')[0]}! 🌿`,'success');
+}
+
+/* Google Auth — swap this with real Firebase / Google OAuth */
+function googleAuth(){
+  /* TODO: Replace with:
+     import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+     const provider = new GoogleAuthProvider();
+     signInWithPopup(auth, provider).then(result => { ... });
+  */
+  const mockUser={id:'g_'+Date.now(),name:'Google User',email:'googleuser@gmail.com',phone:'',joined:new Date().toLocaleDateString('en-IN'),avatar:'G',provider:'google'};
+  const users=DB.getUsers();
+  const existing=users.find(u=>u.email===mockUser.email);
+  if(!existing)users.push(mockUser);
+  DB.saveUsers(users);
+  currentUser=existing||mockUser;
+  DB.saveSession(currentUser);
+  closeAuth();
+  updateHdrUser();
+  showToast(`Signed in with Google! Welcome 👋`,'success');
+}
+
+function logout(){
+  currentUser=null;
+  DB.clearSession();
+  updateHdrUser();
+  document.getElementById('userDrop').classList.remove('on');
+  showToast('Signed out successfully','info');
+}
+
+function updateHdrUser(){
+  const wrap=document.getElementById('hdrUserWrap');
+  const btn=document.getElementById('hdrAuthBtn');
+  if(currentUser){
+    btn.style.display='none';
+    // Show user avatar button
+    let ubtn=document.getElementById('userAvBtn');
+    if(!ubtn){
+      ubtn=document.createElement('button');
+      ubtn.id='userAvBtn';
+      ubtn.className='user-btn';
+      ubtn.onclick=()=>document.getElementById('userDrop').classList.toggle('on');
+      wrap.insertBefore(ubtn,document.getElementById('userDrop'));
+    }
+    ubtn.innerHTML=`<span class="uav">${currentUser.avatar||currentUser.name.charAt(0)}</span><span>${currentUser.name.split(' ')[0]}</span>`;
+    ubtn.style.display='flex';
+    document.getElementById('udName').textContent=currentUser.name;
+    document.getElementById('udEmail').textContent=currentUser.email;
+  } else {
+    btn.style.display='';
+    const ubtn=document.getElementById('userAvBtn');
+    if(ubtn)ubtn.style.display='none';
+  }
+}
+// Close user dropdown on outside click
+document.addEventListener('click',e=>{
+  const drop=document.getElementById('userDrop');
+  if(drop&&drop.classList.contains('on')&&!drop.closest('.hdr-user-wrap').contains(e.target))
+    drop.classList.remove('on');
+});
+updateHdrUser();
+
+/* ══════════════════════════════════════════
+   CART
+══════════════════════════════════════════ */
+let cart=[];
+
+function addCart(name,priceStr,img){
+  const ex=cart.find(i=>i.name===name);
+  if(ex)ex.qty++;
+  else cart.push({name,price:parseInt(priceStr),img,qty:1});
+  renderCart();
+  openCartD();
+  const c=document.getElementById('cartCnt');
+  c.style.transform='scale(1.7)';
+  setTimeout(()=>c.style.transform='',320);
+  showToast(`${name} added to cart!`,'success',2500);
+}
+function rmCart(name){cart=cart.filter(i=>i.name!==name);renderCart();}
+function renderCart(){
+  document.getElementById('cartCnt').textContent=cart.reduce((a,i)=>a+i.qty,0);
+  const el=document.getElementById('cartItems');
+  if(!cart.length){el.innerHTML='<div class="cempty"><span>🌿</span>Your routine is empty.<br>Discover products above.</div>';document.getElementById('cartTot').textContent='₹0';return;}
+  el.innerHTML=cart.map(i=>`<div class="ci"><img src="${i.img}" class="ci-img" alt="${i.name}"/><div class="ci-inf"><div class="ci-n">${i.name}${i.qty>1?' ×'+i.qty:''}</div><div class="ci-p">₹${(i.price*i.qty).toLocaleString('en-IN')}</div></div><button class="ci-rm" onclick="rmCart('${i.name.replace(/'/g,"\\'")}')">✕</button></div>`).join('');
+  const tot=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  document.getElementById('cartTot').textContent='₹'+tot.toLocaleString('en-IN');
+}
+function openCartD(){document.getElementById('cartD').classList.add('on');document.getElementById('cartOv').classList.add('on');document.body.style.overflow='hidden';}
+function closeCart(){document.getElementById('cartD').classList.remove('on');document.getElementById('cartOv').classList.remove('on');document.body.style.overflow='';}
+document.getElementById('cartBtn').addEventListener('click',()=>document.getElementById('cartD').classList.contains('on')?closeCart():openCartD());
+renderCart();
+
+/* ══════════════════════════════════════════
+   CHECKOUT
+══════════════════════════════════════════ */
+let selectedPayMethod='';
+let selectedSlotTime='';
+
+function openCheckout(){
+  if(!cart.length){showToast('Your cart is empty!','error');return;}
+  if(!currentUser){showToast('Please sign in to checkout','info');openAuth('login');return;}
+  // Pre-fill known user info
+  document.getElementById('ckEmail').value=currentUser.email||'';
+  document.getElementById('ckFn').value=currentUser.name.split(' ')[0]||'';
+  document.getElementById('ckLn').value=currentUser.name.split(' ').slice(1).join(' ')||'';
+  document.getElementById('ckPhone').value=currentUser.phone||'';
+  buildCkSummary('ckSummary');
+  buildCkSummary('ckSummary2');
+  // Reset to step 1
+  document.getElementById('ckStep1').style.display='block';
+  document.getElementById('ckStep2').style.display='none';
+  document.getElementById('ckStep3').style.display='none';
+  document.getElementById('cks1').className='ck-step on';
+  document.getElementById('cks2').className='ck-step';
+  document.getElementById('cks3').className='ck-step';
+  document.getElementById('ckOv').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function buildCkSummary(id){
+  const tot=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  document.getElementById(id).innerHTML=`<h4>Order Summary</h4>${cart.map(i=>`<div class="ck-item-row"><span>${i.name}${i.qty>1?' ×'+i.qty:''}</span><span>₹${(i.price*i.qty).toLocaleString('en-IN')}</span></div>`).join('')}<div class="ck-total-row"><span>Total</span><span>₹${tot.toLocaleString('en-IN')}</span></div>`;
+}
+function closeCk(){document.getElementById('ckOv').classList.remove('on');document.body.style.overflow='';}
+function goToPayment(){
+  const fn=document.getElementById('ckFn').value.trim();
+  const email=document.getElementById('ckEmail').value.trim();
+  const addr=document.getElementById('ckAddr').value.trim();
+  const pin=document.getElementById('ckPin').value.trim();
+  if(!fn||!email||!addr||!pin){showToast('Please fill in all delivery details','error');return;}
+  document.getElementById('ckStep1').style.display='none';
+  document.getElementById('ckStep2').style.display='block';
+  document.getElementById('cks1').className='ck-step done';
+  document.getElementById('cks2').className='ck-step on';
+}
+function selectPay(el,method){
+  document.querySelectorAll('.pay-opt').forEach(p=>p.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedPayMethod=method;
+  document.getElementById('upiField').style.display=method==='upi'?'block':'none';
+  document.getElementById('cardFields').style.display=method==='card'?'block':'none';
+}
+function placeOrder(){
+  if(!selectedPayMethod){showToast('Please select a payment method','error');return;}
+  // Build order
+  const orderId='DV'+Date.now().toString().slice(-8);
+  const tot=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const order={
+    id:orderId,
+    userId:currentUser.id,
+    customerName:`${document.getElementById('ckFn').value} ${document.getElementById('ckLn').value}`.trim(),
+    email:document.getElementById('ckEmail').value,
+    phone:document.getElementById('ckPhone').value,
+    address:`${document.getElementById('ckAddr').value}, ${document.getElementById('ckCity').value}, ${document.getElementById('ckState').value} - ${document.getElementById('ckPin').value}`,
+    items:cart.map(i=>({name:i.name,qty:i.qty,price:i.price})),
+    total:tot,
+    payment:selectedPayMethod,
+    status:'Confirmed',
+    date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),
+    time:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})
+  };
+  /* TODO: Replace with: await fetch('/api/orders', {method:'POST', body:JSON.stringify(order)}) */
+  const orders=DB.getOrders();
+  orders.unshift(order);
+  DB.saveOrders(orders);
+  // Show success
+  document.getElementById('ckStep2').style.display='none';
+  document.getElementById('ckStep3').style.display='block';
+  document.getElementById('cks2').className='ck-step done';
+  document.getElementById('cks3').className='ck-step on';
+  document.getElementById('orderIdDisplay').textContent='Order ID: #'+orderId;
+  cart=[];
+  renderCart();
+  showToast('Order placed! 🎉','success',5000);
+}
+
+/* ══════════════════════════════════════════
+   ORDERS
+══════════════════════════════════════════ */
+function openOrders(){
+  if(!currentUser){showToast('Please sign in to view orders','info');openAuth('login');return;}
+  const orders=DB.getOrders().filter(o=>o.userId===currentUser.id);
+  const el=document.getElementById('ordersList');
+  if(!orders.length){
+    el.innerHTML='<div style="text-align:center;padding:3rem;color:var(--ink3)"><span style="font-size:2.5rem;display:block;margin-bottom:1rem">📦</span>No orders yet. Start shopping!</div>';
+  } else {
+    el.innerHTML=orders.map(o=>`
+      <div class="order-card">
+        <div class="order-card-hdr">
+          <div><div class="order-id-lbl">#${o.id}</div><div class="order-date">${o.date} at ${o.time}</div></div>
+          <span class="status-badge sb-${o.status.toLowerCase()}">${o.status}</span>
+        </div>
+        <div class="order-items-list">${o.items.map(i=>`<div class="oitem"><span>${i.name}${i.qty>1?' ×'+i.qty:''}</span><span>₹${(i.price*i.qty).toLocaleString('en-IN')}</span></div>`).join('')}</div>
+        <div class="order-total-row"><span>Total Paid (${o.payment.toUpperCase()})</span><span>₹${o.total.toLocaleString('en-IN')}</span></div>
+      </div>`).join('');
+  }
+  document.getElementById('ordersOv').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+
+/* ══════════════════════════════════════════
+   CONSULTATION BOOKING
+══════════════════════════════════════════ */
+function openBook(){
+  if(currentUser){
+    document.getElementById('bkName').value=currentUser.name||'';
+    document.getElementById('bkEmail').value=currentUser.email||'';
+    document.getElementById('bkPhone').value=currentUser.phone||'';
+  }
+  // Set min date to today
+  document.getElementById('bkDate').min=new Date().toISOString().split('T')[0];
+  document.getElementById('bookOv').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeBook(){document.getElementById('bookOv').classList.remove('on');document.body.style.overflow='';}
+function selectSlot(el){
+  document.querySelectorAll('.slot:not(.booked)').forEach(s=>s.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedSlotTime=el.textContent;
+}
+function submitBooking(e){
+  e.preventDefault();
+  if(!selectedSlotTime){showToast('Please select a time slot','error');return;}
+  const booking={
+    id:'BK'+Date.now().toString().slice(-8),
+    name:document.getElementById('bkName').value,
+    email:document.getElementById('bkEmail').value,
+    phone:document.getElementById('bkPhone').value,
+    concern:document.getElementById('bkConcern').value,
+    date:document.getElementById('bkDate').value,
+    time:selectedSlotTime,
+    notes:document.getElementById('bkNotes').value,
+    status:'Pending',
+    createdAt:new Date().toISOString()
+  };
+  /* TODO: Replace with: await fetch('/api/consultations', {method:'POST', body:JSON.stringify(booking)}) */
+  const consultations=DB.getConsultations();
+  consultations.unshift(booking);
+  DB.saveConsultations(consultations);
+  closeBook();
+  showToast(`Consultation booked for ${booking.date} at ${booking.time}! 📅`,'success',5000);
+  selectedSlotTime='';
+}
+
+/* ══════════════════════════════════════════
+   ADMIN
+══════════════════════════════════════════ */
+let adminLoggedIn=false;
+
+function openAdmin(){
+  document.getElementById('adminOv').classList.add('on');
+  document.body.style.overflow='hidden';
+  if(adminLoggedIn)refreshAdminData();
+}
+function closeAdmin(){document.getElementById('adminOv').classList.remove('on');document.body.style.overflow='';}
+
+function doAdminLogin(){
+  const u=document.getElementById('admUser').value;
+  const p=document.getElementById('admPass').value;
+  /* TODO: Replace with: const res = await fetch('/api/admin/login', {method:'POST', body:JSON.stringify({username:u,password:p})}) */
+  if(u==='admin'&&p==='admin123'){
+    adminLoggedIn=true;
+    document.getElementById('admLoginGate').style.display='none';
+    document.getElementById('admPanels').style.display='block';
+    refreshAdminData();
+    showToast('Admin access granted','success');
+  } else {
+    showToast('Invalid admin credentials','error');
+  }
+}
+function showAdmPanel(id,el){
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('adm-'+id).classList.add('on');
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('on'));
+  el.classList.add('on');
+  if(adminLoggedIn)refreshAdminData();
+}
+function refreshAdminData(){
+  const orders=DB.getOrders();
+  const users=DB.getUsers();
+  const consultations=DB.getConsultations();
+  const totalRev=orders.reduce((a,o)=>a+o.total,0);
+  // Stats
+  document.getElementById('admStatOrders').textContent=orders.length;
+  document.getElementById('admStatRevenue').textContent='₹'+totalRev.toLocaleString('en-IN');
+  document.getElementById('admStatCustomers').textContent=users.length;
+  document.getElementById('admStatConsults').textContent=consultations.length;
+  // Recent orders
+  const recentHtml=orders.slice(0,5).map(o=>`<tr><td><strong>#${o.id}</strong></td><td>${o.customerName}</td><td>₹${o.total.toLocaleString('en-IN')}</td><td><span class="status-badge sb-${o.status.toLowerCase()}">${o.status}</span></td><td>${o.date}</td></tr>`).join('');
+  const rEl=document.getElementById('admRecentOrders');
+  if(rEl)rEl.innerHTML=recentHtml||'<tr><td colspan="5" style="text-align:center;color:var(--ink3);padding:1rem">No orders yet</td></tr>';
+  // All orders
+  const allHtml=orders.map(o=>`<tr><td><strong>#${o.id}</strong></td><td>${o.customerName}</td><td style="font-size:.72rem">${o.items.map(i=>i.name).join(', ')}</td><td>₹${o.total.toLocaleString('en-IN')}</td><td>${o.payment.toUpperCase()}</td><td><span class="status-badge sb-${o.status.toLowerCase()}">${o.status}</span></td><td><div class="adm-actions"><button class="adm-btn adm-btn-ghost" onclick="updateOrderStatus('${o.id}')">Update</button></div></td></tr>`).join('');
+  const aEl=document.getElementById('admAllOrders');
+  if(aEl)aEl.innerHTML=allHtml||'<tr><td colspan="7" style="text-align:center;color:var(--ink3);padding:1rem">No orders yet</td></tr>';
+  // Products
+  const prodHtml=Object.values(PD).map(p=>`<tr><td><img src="${p.img}" class="prod-thumb"/></td><td><strong>${p.name}</strong></td><td style="font-size:.72rem">${p.cat}</td><td>${p.price}</td><td><span class="status-badge sb-confirmed">In Stock</span></td><td><div class="adm-actions"><button class="adm-btn">Edit</button></div></td></tr>`).join('');
+  const prEl=document.getElementById('admProductsTable');
+  if(prEl)prEl.innerHTML=prodHtml;
+  // Customers
+  const custHtml=users.map(u=>`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.phone||'—'}</td><td>${orders.filter(o=>o.userId===u.id).length}</td><td>${u.joined||'—'}</td></tr>`).join('');
+  const cuEl=document.getElementById('admCustomersTable');
+  if(cuEl)cuEl.innerHTML=custHtml||'<tr><td colspan="5" style="text-align:center;color:var(--ink3);padding:1rem">No customers yet</td></tr>';
+  // Consultations
+  const consHtml=consultations.map(c=>`<tr><td>${c.name}</td><td>${c.email}</td><td style="font-size:.72rem">${c.concern}</td><td>${c.date}</td><td>${c.time}</td><td><span class="status-badge sb-pending">${c.status}</span></td><td><button class="adm-btn adm-btn-ghost" onclick="confirmConsult('${c.id}')">Confirm</button></td></tr>`).join('');
+  const coEl=document.getElementById('admConsultsTable');
+  if(coEl)coEl.innerHTML=consHtml||'<tr><td colspan="7" style="text-align:center;color:var(--ink3);padding:1rem">No bookings yet</td></tr>';
+  // Analytics
+  const prodCount={};
+  orders.forEach(o=>o.items.forEach(i=>{prodCount[i.name]=(prodCount[i.name]||0)+i.qty}));
+  const best=Object.entries(prodCount).sort((a,b)=>b[1]-a[1])[0];
+  const bpEl=document.getElementById('admBestProd');
+  if(bpEl)bpEl.textContent=best?best[0].split(' ').slice(0,2).join(' '):'—';
+  const avgEl=document.getElementById('admAvgOrder');
+  if(avgEl)avgEl.textContent=orders.length?'₹'+(totalRev/orders.length).toFixed(0):'₹0';
+  const crEl=document.getElementById('admConvRate');
+  if(crEl)crEl.textContent=users.length?Math.min(((orders.length/users.length)*100).toFixed(0),100)+'%':'0%';
+  const rrEl=document.getElementById('admReturnRate');
+  if(rrEl){const returning=users.filter(u=>orders.filter(o=>o.userId===u.id).length>1).length;rrEl.textContent=users.length?(returning/users.length*100).toFixed(0)+'%':'0%';}
+}
+function updateOrderStatus(id){
+  const orders=DB.getOrders();
+  const o=orders.find(x=>x.id===id);
+  if(!o)return;
+  const statuses=['Confirmed','Processing','Shipped','Delivered'];
+  const idx=statuses.indexOf(o.status);
+  o.status=statuses[(idx+1)%statuses.length];
+  DB.saveOrders(orders);
+  refreshAdminData();
+  showToast(`Order #${id} status → ${o.status}`,'success');
+}
+function confirmConsult(id){
+  const cs=DB.getConsultations();
+  const c=cs.find(x=>x.id===id);
+  if(c){c.status='Confirmed';DB.saveConsultations(cs);refreshAdminData();showToast('Consultation confirmed!','success');}
+}
+
+/* ══════════════════════════════════════════
+   AI CHAT
+══════════════════════════════════════════ */
+let chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('aiChat').classList.toggle('on',chatOpen);
+}
+function quickMsg(txt){
+  document.getElementById('aiInput').value=txt;
+  sendAiMsg();
+}
+function addMsg(text,role){
+  const msgs=document.getElementById('aiMsgs');
+  const d=document.createElement('div');
+  d.className=`msg msg-${role}`;
+  const now=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  d.innerHTML=`<div class="msg-bubble">${text}</div><div class="msg-time">${now}</div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function showTyping(){
+  const msgs=document.getElementById('aiMsgs');
+  const d=document.createElement('div');
+  d.className='msg msg-ai';d.id='typingInd';
+  d.innerHTML='<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typingInd');if(t)t.remove();}
+
+async function sendAiMsg(){
+  const inp=document.getElementById('aiInput');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  inp.value='';
+  addMsg(txt,'user');
+  showTyping();
+  try{
+    /* ── AI API Call (Claude via Anthropic) ── */
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:500,
+        system:`You are Dr. Veil AI, a friendly and knowledgeable skin consultant for DermaVeil — a premium clinical skincare brand. You recommend products from the DermaVeil range:
+1. Glow Serum Pro (₹2,699) - 15% Vitamin C + 5% Niacinamide - for brightening, dark spots
+2. Barrier Restore Cream (₹2,199) - Ceramide NP + Peptide-7 - for barrier repair, dryness
+3. Retinol Night Elixir (₹3,499) - 0.5% Encapsulated Retinol + Bakuchiol - for anti-aging
+4. Gentle Foam Cleanser (₹1,299) - pH-Balanced + Prebiotics - for all skin types
+Give concise, warm, expert skincare advice (max 3 sentences). Always suggest relevant DermaVeil products and encourage booking a free consultation with Dr. Priya Sharma (MD, Harvard) for personalised advice.`,
+        messages:[{role:'user',content:txt}]
+      })
+    });
+    const data=await res.json();
+    removeTyping();
+    const reply=data.content?.[0]?.text||'I apologize, I had trouble connecting. Please try again or book a free consultation with Dr. Sharma!';
+    addMsg(reply,'ai');
+  }catch(err){
+    removeTyping();
+    /* Fallback responses when API unavailable */
+    const fallbacks={
+      dry:"For dry skin, start with our Barrier Restore Cream (Ceramide NP + Peptide-7) — it rebuilds your skin's moisture barrier. Layer the Glow Serum Pro on damp skin for deep hydration. Book a free consultation with Dr. Sharma for a personalised routine! 🌿",
+      oily:"Oily and acne-prone skin loves our Gentle Foam Cleanser (pH 5.5) morning and evening, followed by Glow Serum Pro — the 5% Niacinamide regulates sebum brilliantly. Skip heavy creams. Dr. Sharma can design your complete protocol!",
+      aging:"For anti-aging, our Retinol Night Elixir (encapsulated 0.5% retinol + Bakuchiol) is Dr. Sharma's top pick — results equivalent to tretinoin with zero irritation. Pair with Glow Serum Pro for collagen + brightening. Book a consultation for a personalised plan! ✨",
+      sensitive:"Sensitive skin? Start gentle — Barrier Restore Cream as your base, then Gentle Foam Cleanser twice daily. Introduce Glow Serum Pro slowly. Dr. Sharma specialises in sensitive skin protocols — book a free consultation today! 🌸",
+      default:"Great question! For best results, I recommend starting with our Core 3: Gentle Foam Cleanser → Glow Serum Pro → Barrier Restore Cream. For a truly personalised routine, book a free 20-min consultation with Dr. Sharma! 🥼"
+    };
+    const tl=txt.toLowerCase();
+    let reply=fallbacks.default;
+    if(tl.includes('dry')||tl.includes('dehydr'))reply=fallbacks.dry;
+    else if(tl.includes('oily')||tl.includes('acne')||tl.includes('breakout'))reply=fallbacks.oily;
+    else if(tl.includes('age')||tl.includes('aging')||tl.includes('wrinkle')||tl.includes('fine line'))reply=fallbacks.aging;
+    else if(tl.includes('sensitiv')||tl.includes('redness')||tl.includes('rosacea'))reply=fallbacks.sensitive;
+    addMsg(reply,'ai');
+  }
+}
+
+/* ══════════════════════════════════════════
+   PRODUCT MODAL
+══════════════════════════════════════════ */
+function openMod(id){
+  const p=PD[id];
+  document.getElementById('mImg').src=p.img;document.getElementById('mImg').alt=p.name;
+  document.getElementById('mCat').textContent=p.cat;document.getElementById('mName').textContent=p.name;
+  document.getElementById('mDesc').textContent=p.desc;document.getElementById('mIngr').textContent=p.ing;
+  document.getElementById('mDr').textContent=p.dr;document.getElementById('mPrice').textContent=p.price;
+  document.getElementById('mCBtn').onclick=()=>{addCart(p.name,p.priceNum,p.img.replace('w=800','w=100'));closeMod();};
+  document.getElementById('modOv').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeMod(){document.getElementById('modOv').classList.remove('on');document.body.style.overflow='';}
+document.getElementById('modOv').addEventListener('click',e=>{if(e.target===e.currentTarget)closeMod()});
+
+/* ══════════════════════════════════════════
+   BEFORE/AFTER SLIDER
+══════════════════════════════════════════ */
+(()=>{
+  const w=document.getElementById('baWrap'),b=document.getElementById('baBefore'),h=document.getElementById('baHandle');
+  let dr=false;
+  function sp(x){const r=w.getBoundingClientRect();let p=((x-r.left)/r.width)*100;p=Math.max(5,Math.min(95,p));b.style.width=p+'%';h.style.left=p+'%';}
+  h.addEventListener('mousedown',()=>dr=true);h.addEventListener('touchstart',()=>dr=true,{passive:true});
+  document.addEventListener('mouseup',()=>dr=false);document.addEventListener('touchend',()=>dr=false);
+  document.addEventListener('mousemove',e=>{if(dr)sp(e.clientX)});
+  document.addEventListener('touchmove',e=>{if(dr)sp(e.touches[0].clientX)},{passive:true});
+  w.addEventListener('click',e=>sp(e.clientX));
+})();
+
+/* ══════════════════════════════════════════
+   QUIZ
+══════════════════════════════════════════ */
+const QS=[
+  {q:"What's your main skin concern?",o:["Dullness & Dark Spots","Dryness & Dehydration","Oiliness & Breakouts","Ageing & Fine Lines"]},
+  {q:"Your skin type?",o:["Dry","Oily","Combination","Sensitive"]},
+  {q:"Current routine?",o:["Minimal (1–2 steps)","Basic","Moderate (3–4 steps)","Full (5+ steps)"]},
+  {q:"Age range?",o:["18–25","26–35","36–45","45+"]}
+];
+const QR={
+  "0,0":{t:"Brightening Starter Kit",p:"Your skin craves antioxidant protection. Start: Gentle Foam Cleanser → Glow Serum Pro → Barrier Restore Cream. Visible results in 14 days."},
+  "0,1":{t:"Hydration & Glow Bundle",p:"Dry + dull: rebuild barrier first. Start with Barrier Restore Cream, add Glow Serum after 2 weeks."},
+  "2,0":{t:"Oil-Control Brightening",p:"Oily + dull skin loves Niacinamide. Glow Serum Pro's 5% Niacinamide is your #1 step. Use Gentle Foam Cleanser AM + PM."},
+  "3,0":{t:"Sensitive Brightening Protocol",p:"Sensitive skin needs barrier first. Start Barrier Restore Cream for 2 weeks, then gently introduce Glow Serum Pro."},
+  default:{t:"Your Personalised Routine",p:"We recommend the Core 3: Gentle Foam Cleanser → Glow Serum Pro → Barrier Restore Cream. Book a free consultation for Dr. Sharma's personal recommendation."}
+};
+let qi=0,qa=[];
+function buildDots(){document.getElementById('qdots').innerHTML=QS.map((_,i)=>`<div class="qdot${i===0?' on':''}" id="qd${i}"></div>`).join('');}
+function showQ(){const q=QS[qi];document.getElementById('qq').textContent=q.q;document.getElementById('qopts').innerHTML=q.o.map((o,i)=>`<button class="qopt" onclick="selQ(this,${i})">${o}</button>`).join('');document.getElementById('qnxtBtn').style.display='none';QS.forEach((_,i)=>{const d=document.getElementById('qd'+i);if(d)d.className='qdot'+(i===qi?' on':'');});}
+function selQ(el,i){document.querySelectorAll('.qopt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');qa[qi]=i;document.getElementById('qnxtBtn').style.display='inline-block';}
+function nextQ(){if(qa[qi]===undefined)return;qi++;if(qi>=QS.length){showR();return;}showQ();}
+function showR(){const k=qa[0]+','+qa[1];const r=QR[k]||QR.default;document.getElementById('rtitle').textContent=r.t;document.getElementById('rtext').textContent=r.p;document.getElementById('qq').textContent='';document.getElementById('qopts').innerHTML='';document.getElementById('qnxtBtn').style.display='none';document.getElementById('qres').style.display='block';}
+function resetQ(){qi=0;qa=[];showQ();}
+buildDots();showQ();
+
+/* ══════════════════════════════════════════
+   ROUTINE TABS
+══════════════════════════════════════════ */
+function switchTab(t){
+  document.getElementById('tabAM').classList.toggle('on',t==='am');
+  document.getElementById('tabPM').classList.toggle('on',t==='pm');
+  document.getElementById('rgAM').style.display=t==='am'?'grid':'none';
+  document.getElementById('rgPM').style.display=t==='pm'?'grid':'none';
+}
+
+/* ══════════════════════════════════════════
+   STATS COUNTER
+══════════════════════════════════════════ */
+function countUp(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const target=+el.dataset.target;let n=0;
+    const step=Math.ceil(target/60);
+    const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n+(target>=50?'K+':target>=10?'+':'%');if(n>=target)clearInterval(t);},28);
+  });
+}
+new IntersectionObserver(e=>{if(e[0].isIntersecting)countUp();},{threshold:.4}).observe(document.querySelector('.stats-strip'));
+
+/* ══════════════════════════════════════════
+   HEADER SCROLL
+══════════════════════════════════════════ */
+window.addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('s',scrollY>40));
+
+/* ══════════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════════ */
+document.documentElement.dataset.theme=localStorage.getItem('dv-t')||'light';
+document.getElementById('togBtn').addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;localStorage.setItem('dv-t',n);});
+
+/* ══════════════════════════════════════════
+   MOBILE NAV
+══════════════════════════════════════════ */
+document.getElementById('mobBtn').addEventListener('click',()=>document.getElementById('mobNav').classList.toggle('on'));
+document.querySelectorAll('#mobNav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobNav').classList.remove('on')));
+
+/* ══════════════════════════════════════════
+   SCROLL ANIMATIONS
+══════════════════════════════════════════ */
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')});},{threshold:.09});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+/* ══════════════════════════════════════════
+   CURSOR
+══════════════════════════════════════════ */
+const cur=document.getElementById('cur'),cr=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function t(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(t)})();
+document.querySelectorAll('a,button,.pcard,.rcard,.cg,.tcard,.fcard,.pay-opt,.slot:not(.booked)').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('xl');cr.classList.add('xl')});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('xl');cr.classList.remove('xl')});
+});
+
+/* ══════════════════════════════════════════
+   NEWSLETTER
+══════════════════════════════════════════ */
+function handleNL(e){
+  e.preventDefault();const b=e.target.querySelector('button');
+  /* TODO: POST to /api/newsletter */
+  b.textContent='✓ Subscribed!';b.style.background='var(--sage)';b.style.pointerEvents='none';
+  showToast('Welcome to the DermaVeil inner circle! 🌿','success');
+  setTimeout(()=>{b.textContent='Join Free';b.style.background='';b.style.pointerEvents='';e.target.reset();},4500);
+}
+
+/* ══════════════════════════════════════════
+   PARALLAX
+══════════════════════════════════════════ */
+let pt=false;
+window.addEventListener('scroll',()=>{
+  if(!pt){requestAnimationFrame(()=>{
+    const s=scrollY;
+    document.querySelectorAll('.hb1,.hb2,.hb3').forEach((o,i)=>o.style.transform=`translateY(${s*(0.06+i*.025)}px)`);
+    pt=false;
+  });pt=true;}
+});
+
+/* ══════════════════════════════════════════
+   ESC KEY
+══════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeMod();closeCart();closeAuth();closeCk();closeBook();
+    document.getElementById('ordersOv').classList.remove('on');
+    document.body.style.overflow='';
+  }
+});
+
+/* ══════════════════════════════════════════
+   CARD FORMAT HELPER
+══════════════════════════════════════════ */
+document.addEventListener('input',e=>{
+  if(e.target.id==='cardNum'){
+    let v=e.target.value.replace(/\D/g,'').slice(0,16);
+    e.target.value=v.replace(/(.{4})/g,'$1 ').trim();
+  }
+  if(e.target.id==='cardExp'){
+    let v=e.target.value.replace(/\D/g,'').slice(0,4);
+    if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);
+    e.target.value=v;
+  }
+});
+</script>
+</body>
+</html>
